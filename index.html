@@ -1,0 +1,1782 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Ushankar SevaSetu — Concept Prototype</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Concept prototype for Ushankar Charitable & Educational Trust. Demo data only — not the live Trust platform.">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="Ushankar SevaSetu — Concept Prototype">
+<meta property="og:description" content="Website + mobile app concept prototype for Ushankar Charitable & Educational Trust — donation, membership, volunteer, branch and trustee journeys. Demo data only, not the live platform.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%235C1A1F'/%3E%3Ctext x='50' y='70' font-size='58' text-anchor='middle' fill='%23CB9A2E' font-family='Georgia,serif'%3E%E0%A4%89%3C/text%3E%3C/svg%3E">
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --maroon-900:#5C1A1F; --maroon-700:#7C2A32; --maroon-500:#9C3B44;
+  --gold-600:#B9800F; --gold-500:#CB9A2E; --gold-300:#E4C57C;
+  --cream-50:#FBF4E7; --cream-100:#F4E9D6; --cream-200:#ECDCBE;
+  --ink-900:#241B16; --ink-700:#473830; --ink-500:#6E5C51;
+  --green-600:#2E7D4F; --green-100:#E4F2E9;
+  --red-600:#A8362A; --red-100:#F6E4E1;
+  --line:rgba(36,27,22,.14);
+  --surface:#fff; --bg:var(--cream-50);
+  --shadow:0 1px 2px rgba(36,20,10,.06), 0 6px 20px -10px rgba(36,20,10,.18);
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Tiro Devanagari Hindi",serif;
+  --sans:-apple-system,"Segoe UI","Nirmala UI",Roboto,"Noto Sans Devanagari",system-ui,sans-serif;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  --r-sm:6px; --r-md:10px; --r-lg:16px;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#1C1310; --surface:#241A15; --ink-900:#F3E7D8; --ink-700:#D9C7B3; --ink-500:#AF9A87;
+    --line:rgba(243,231,216,.14); --cream-100:#2C2019; --cream-200:#332419;
+    --gold-500:#DDAE4F; --gold-300:#E8C883; --maroon-700:#B2515C; --maroon-500:#C96772;
+    --green-100:#183024; --red-100:#301B17;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 30px -12px rgba(0,0,0,.6);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1C1310; --surface:#241A15; --ink-900:#F3E7D8; --ink-700:#D9C7B3; --ink-500:#AF9A87;
+  --line:rgba(243,231,216,.14); --cream-100:#2C2019; --cream-200:#332419;
+  --gold-500:#DDAE4F; --gold-300:#E8C883; --maroon-700:#B2515C; --maroon-500:#C96772;
+  --green-100:#183024; --red-100:#301B17;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 30px -12px rgba(0,0,0,.6);
+}
+:root[data-theme="light"]{
+  --bg:#FBF4E7; --surface:#fff; --ink-900:#241B16; --ink-700:#473830; --ink-500:#6E5C51;
+  --line:rgba(36,27,22,.14); --cream-100:#F4E9D6; --cream-200:#ECDCBE;
+  --gold-500:#CB9A2E; --gold-300:#E4C57C; --maroon-700:#7C2A32; --maroon-500:#9C3B44;
+  --green-100:#E4F2E9; --red-100:#F6E4E1;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink-900);font-family:var(--sans);line-height:1.5;font-size:15.5px;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:600;text-wrap:balance;margin:0 0 .4em;color:var(--ink-900)}
+h1{font-size:2.3rem;letter-spacing:.2px} h2{font-size:1.55rem} h3{font-size:1.2rem} h4{font-size:1.02rem}
+p{margin:0 0 .9em;color:var(--ink-700)} a{color:var(--maroon-700)}
+.container{max-width:1120px;margin:0 auto;padding:0 20px}
+.eyebrow{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-600);font-weight:700}
+.muted{color:var(--ink-500)}
+.demo-tag{display:inline-block;font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--maroon-700);background:var(--cream-200);border:1px solid var(--line);border-radius:999px;padding:2px 8px;vertical-align:middle}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);box-shadow:var(--shadow)}
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--sans);font-size:.9rem;font-weight:600;border-radius:999px;padding:11px 22px;border:1px solid transparent;cursor:pointer;text-decoration:none;transition:transform .12s ease, filter .12s ease}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--maroon-700);color:#fff}
+.btn-primary:hover{filter:brightness(1.08)}
+.btn-gold{background:var(--gold-500);color:var(--ink-900)}
+.btn-gold:hover{filter:brightness(1.06)}
+.btn-ghost{background:transparent;color:var(--ink-900);border-color:var(--line)}
+.btn-ghost:hover{background:var(--cream-100)}
+.btn-sm{padding:7px 14px;font-size:.8rem}
+.btn:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,button:focus-visible,textarea:focus-visible{outline:2px solid var(--gold-600);outline-offset:2px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:.72rem;font-weight:700;letter-spacing:.03em;border-radius:999px;padding:3px 10px}
+.pill-green{background:var(--green-100);color:var(--green-600)}
+.pill-gold{background:var(--cream-200);color:var(--gold-600)}
+.pill-red{background:var(--red-100);color:var(--red-600)}
+.pill-neutral{background:var(--cream-100);color:var(--ink-500)}
+.grid{display:grid;gap:20px}
+.grid-3{grid-template-columns:repeat(3,1fr)} .grid-2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:820px){.grid-3,.grid-2{grid-template-columns:1fr}}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+.field label{font-size:.78rem;font-weight:700;color:var(--ink-700)}
+.field input,.field select,.field textarea{font-family:var(--sans);font-size:.92rem;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--surface);color:var(--ink-900)}
+.field .hint{font-size:.74rem;color:var(--ink-500)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);font-size:.86rem}
+th{font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-500)}
+.table-wrap{overflow-x:auto}
+.divider-motif{height:22px;display:flex;align-items:center;justify-content:center;gap:10px;color:var(--gold-500);opacity:.7}
+.divider-motif svg{width:14px;height:14px}
+header.site{background:var(--maroon-900);color:#fff;position:sticky;top:0;z-index:20;border-bottom:3px solid var(--gold-500)}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 20px;max-width:1120px;margin:0 auto;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff}
+.brand .mark{width:34px;height:34px;border-radius:8px;background:linear-gradient(155deg,var(--gold-300),var(--gold-600));display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:700;color:var(--maroon-900);font-size:1.05rem}
+.brand .name{font-family:var(--serif);font-size:1.12rem;line-height:1.1}
+.brand .tagline{font-size:.66rem;color:var(--gold-300);letter-spacing:.02em}
+nav.main{display:flex;gap:2px;flex-wrap:wrap;font-size:.82rem}
+nav.main a{color:rgba(255,255,255,.86);text-decoration:none;padding:8px 10px;border-radius:6px}
+nav.main a:hover,nav.main a.active{background:rgba(255,255,255,.12);color:#fff}
+.bar-tools{display:flex;align-items:center;gap:8px}
+.bar-tools select{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.28);border-radius:6px;padding:6px 8px;font-size:.78rem}
+.bar-tools select option{color:#111}
+.role-chip{font-size:.7rem;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);padding:5px 10px;border-radius:999px}
+.hero{background:linear-gradient(180deg,var(--maroon-900),var(--maroon-700));color:#fff;padding:56px 0 64px;position:relative}
+.hero .container{position:relative;z-index:1}
+.hero h1{color:#fff;max-width:16ch}
+.hero p.lead{color:var(--gold-300);font-size:1.08rem;max-width:52ch}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+section{padding:44px 0}
+.stat{padding:16px 18px}
+.stat .num{font-family:var(--serif);font-size:1.7rem;color:var(--maroon-700)}
+:root[data-theme="dark"] .stat .num,body:not([data-theme]) .stat .num{}
+@media (prefers-color-scheme:dark){.stat .num{color:var(--gold-300)}}
+:root[data-theme="dark"] .stat .num{color:var(--gold-300)}
+:root[data-theme="light"] .stat .num{color:var(--maroon-700)}
+.stat .label{font-size:.76rem;color:var(--ink-500)}
+.foot{background:var(--ink-900);color:var(--cream-100);padding:40px 0 26px;margin-top:40px}
+.foot a{color:var(--gold-300)}
+.foot .container{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:24px}
+.foot h4{color:#fff}
+@media(max-width:820px){.foot .container{grid-template-columns:1fr 1fr}}
+.foot .legal{max-width:1120px;margin:24px auto 0;padding:16px 20px 0;border-top:1px solid rgba(255,255,255,.14);font-size:.76rem;color:var(--ink-500)}
+.receipt{max-width:640px;margin:0 auto;padding:28px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface)}
+.receipt .rhead{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid var(--gold-500);padding-bottom:14px;margin-bottom:14px}
+.receipt dl{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin:14px 0}
+.receipt dt{font-size:.68rem;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-500)}
+.receipt dd{margin:2px 0 0;font-size:.9rem;font-weight:600}
+.seal{width:86px;height:86px;border-radius:50%;border:2px solid var(--gold-500);display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;font-size:.6rem;color:var(--gold-600);font-weight:700;line-height:1.15;font-family:var(--serif)}
+.verify-code{font-family:var(--mono);letter-spacing:.06em;background:var(--cream-100);border:1px dashed var(--gold-500);border-radius:8px;padding:10px 14px;font-size:.86rem;word-break:break-all}
+.timeline{border-left:2px solid var(--line);margin-left:6px}
+.timeline .step{position:relative;padding:0 0 22px 22px}
+.timeline .step::before{content:"";position:absolute;left:-7px;top:2px;width:12px;height:12px;border-radius:50%;background:var(--cream-200);border:2px solid var(--gold-500)}
+.timeline .step.done::before{background:var(--green-600);border-color:var(--green-600)}
+.certificate{max-width:760px;margin:0 auto;padding:44px;border:10px double var(--gold-500);border-radius:4px;background:var(--surface);text-align:center}
+.certificate .cmark{font-family:var(--serif);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-600)}
+.certificate h2{font-size:1.9rem;margin:10px 0}
+.certificate .cname{font-family:var(--serif);font-size:1.7rem;color:var(--maroon-700);border-bottom:1px solid var(--line);display:inline-block;padding:6px 20px 10px;margin:12px 0}
+.langtoggle{display:flex;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);border-radius:999px;overflow:hidden}
+.langtoggle button{background:transparent;border:0;color:#fff;padding:6px 12px;font-size:.76rem;cursor:pointer;font-weight:600}
+.langtoggle button.active{background:var(--gold-500);color:var(--ink-900)}
+.watermark-band{background:var(--cream-100);border:1px dashed var(--gold-500);border-radius:8px;padding:10px 14px;font-size:.8rem;color:var(--ink-700);display:flex;gap:8px;align-items:flex-start}
+.tabbar{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:22px;flex-wrap:wrap}
+.tabbar a{padding:9px 14px;font-size:.82rem;text-decoration:none;color:var(--ink-500);border-bottom:2px solid transparent;font-weight:600}
+.tabbar a.active{color:var(--maroon-700);border-color:var(--gold-500)}
+.side-portal{display:grid;grid-template-columns:190px 1fr;gap:26px}
+@media(max-width:760px){.side-portal{grid-template-columns:1fr}}
+.side-portal nav{display:flex;flex-direction:column;gap:2px}
+.side-portal nav a{padding:8px 10px;border-radius:6px;text-decoration:none;color:var(--ink-700);font-size:.84rem}
+.side-portal nav a.active{background:var(--cream-100);color:var(--maroon-700);font-weight:700}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:820px){.kpi-grid{grid-template-columns:repeat(2,1fr)}}
+.kpi{padding:16px}
+.kpi .n{font-family:var(--serif);font-size:1.5rem}
+.kpi .l{font-size:.72rem;color:var(--ink-500);text-transform:uppercase;letter-spacing:.04em}
+.bar-row{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:.82rem}
+.bar-row .track{flex:1;height:8px;background:var(--cream-200);border-radius:99px;overflow:hidden}
+.bar-row .fill{height:100%;background:linear-gradient(90deg,var(--gold-500),var(--maroon-700))}
+.alert{border-radius:8px;padding:12px 14px;font-size:.84rem;border:1px solid var(--line);display:flex;gap:10px}
+.alert-warn{background:var(--red-100);border-color:var(--red-600);color:var(--red-600)}
+.alert-ok{background:var(--green-100);border-color:var(--green-600);color:var(--green-600)}
+.skiplink{position:absolute;left:-999px;top:0;background:#fff;color:#000;padding:10px;z-index:100}
+.skiplink:focus{left:8px;top:8px}
+@media print{
+  header.site,.foot,.no-print{display:none!important}
+  body{background:#fff}
+  .receipt,.certificate{border:1px solid #000;box-shadow:none;margin:0}
+}
+::selection{background:var(--gold-300);color:var(--ink-900)}
+
+/* ============ PART A/B/C ADDITIONS: premium sections, illustrations, app shell ============ */
+.hero{padding:72px 0 96px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(560px 420px at 88% -10%, rgba(228,197,124,.22), transparent 60%),
+  radial-gradient(480px 380px at 6% 118%, rgba(228,197,124,.14), transparent 60%);
+  pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}}
+.hero h1{font-size:2.7rem;line-height:1.14}
+.hero .devanagari{display:block;font-family:var(--serif);font-size:1.5rem;color:var(--gold-300);margin-bottom:10px;font-weight:600}
+.hero-badge-row{display:flex;gap:22px;margin-top:30px;flex-wrap:wrap}
+.hero-badge-row .hb{display:flex;align-items:center;gap:8px;font-size:.8rem;color:var(--gold-300)}
+.hero-badge-row svg{width:18px;height:18px;flex:none}
+.hero-art{position:relative;aspect-ratio:1/1;max-width:380px;margin:0 auto}
+.hero-art .ring{position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(228,197,124,.35)}
+.hero-art .ring2{position:absolute;inset:34px;border-radius:50%;border:1.5px dashed rgba(228,197,124,.25)}
+.hero-art .core{position:absolute;inset:56px;border-radius:50%;background:radial-gradient(circle at 34% 30%, rgba(228,197,124,.35), rgba(255,255,255,.06));display:flex;align-items:center;justify-content:center}
+.section-head{max-width:640px;margin:0 auto 30px;text-align:center}
+.section-head.left{margin:0 0 26px;text-align:left}
+.section-head h2{font-size:1.9rem}
+.band-cream{background:var(--cream-100)}
+.band-maroon{background:linear-gradient(155deg,var(--maroon-900),var(--maroon-700));color:#fff}
+.band-maroon h2,.band-maroon h3,.band-maroon h4{color:#fff}
+.band-maroon p{color:rgba(255,255,255,.82)}
+.illus-badge{width:64px;height:64px;border-radius:18px;display:flex;align-items:center;justify-content:center;background:linear-gradient(155deg,var(--cream-200),var(--cream-100));flex:none}
+.illus-badge svg{width:34px;height:34px}
+.illus-badge.lg{width:96px;height:96px;border-radius:26px}
+.illus-badge.lg svg{width:52px;height:52px}
+.cause-card{display:flex;flex-direction:column;gap:12px;padding:24px;transition:transform .18s ease,box-shadow .18s ease}
+.cause-card:hover{transform:translateY(-3px);box-shadow:0 4px 8px rgba(36,20,10,.08),0 18px 34px -14px rgba(36,20,10,.28)}
+.campaign-card-v2{overflow:hidden;transition:transform .18s ease,box-shadow .18s ease;display:flex;flex-direction:column}
+.campaign-card-v2:hover{transform:translateY(-3px);box-shadow:0 4px 10px rgba(36,20,10,.08),0 20px 38px -16px rgba(36,20,10,.3)}
+.campaign-card-v2 .cc-media{height:132px;position:relative;display:flex;align-items:center;justify-content:center}
+.campaign-card-v2 .cc-body{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.feed-item{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.feed-item:last-child{border-bottom:none}
+.feed-item .dot{width:38px;height:38px;border-radius:50%;background:var(--cream-200);display:flex;align-items:center;justify-content:center;flex:none;font-size:1rem}
+.transparency-row{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.transparency-row:last-child{border-bottom:none}
+.transparency-row .amt{font-family:var(--serif);min-width:90px;text-align:right}
+.testimonial{padding:24px;position:relative}
+.testimonial .quote-mark{font-family:var(--serif);font-size:2.6rem;color:var(--gold-500);line-height:.4;display:block;margin-bottom:10px}
+.testimonial .who{display:flex;align-items:center;gap:10px;margin-top:14px}
+.testimonial .avatar{width:38px;height:38px;border-radius:50%;background:var(--cream-200);flex:none}
+.subscribe-box{display:flex;gap:10px;flex-wrap:wrap}
+.subscribe-box input{flex:1;min-width:200px;padding:12px 14px;border-radius:999px;border:1px solid var(--line);font-family:var(--sans)}
+.map-strip{display:flex;gap:0;overflow-x:auto;border-radius:var(--r-md);border:1px solid var(--line)}
+.map-strip .pin{flex:1;min-width:180px;padding:18px;border-right:1px solid var(--line);background:var(--surface)}
+.map-strip .pin:last-child{border-right:none}
+.appnav-cta{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:30px}
+
+/* --- phone mockups on website --- */
+.phone-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+@media(max-width:1000px){.phone-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:600px){.phone-grid{grid-template-columns:repeat(2,1fr)}}
+.phone-mock{background:var(--ink-900);border-radius:26px;padding:8px;box-shadow:0 14px 30px -12px rgba(0,0,0,.35);cursor:pointer;transition:transform .18s ease}
+.phone-mock:hover{transform:translateY(-4px)}
+.phone-mock .screen{background:var(--cream-50);border-radius:19px;overflow:hidden;aspect-ratio:9/18;position:relative;display:flex;flex-direction:column}
+.phone-mock .notch{position:absolute;top:6px;left:50%;transform:translateX(-50%);width:44%;height:14px;background:var(--ink-900);border-radius:0 0 10px 10px;z-index:3}
+.phone-mock .cap{padding:8px 6px 4px;font-size:.6rem;text-align:center;color:var(--cream-100);letter-spacing:.02em}
+
+/* --- App shell (Product 2) --- */
+body.app-mode{background:var(--ink-900)}
+.app-frame-wrap{min-height:100vh;display:flex;align-items:flex-start;justify-content:center;padding:26px 14px;background:radial-gradient(1200px 700px at 50% -10%, rgba(228,197,124,.08), transparent 60%), var(--ink-900)}
+.app-device{width:100%;max-width:412px;background:var(--bg);border-radius:0;box-shadow:none;overflow:hidden;position:relative;min-height:100vh}
+@media(min-width:601px){
+  .app-device{border-radius:40px;box-shadow:0 30px 70px -20px rgba(0,0,0,.6),0 0 0 10px #0b0806;min-height:844px;max-height:844px;overflow-y:auto}
+  .app-frame-wrap::before{content:"";}
+}
+.app-statusbar{position:sticky;top:0;z-index:9;display:flex;justify-content:space-between;align-items:center;padding:10px 20px 4px;font-size:.7rem;color:var(--ink-900);background:var(--bg);font-variant-numeric:tabular-nums}
+.app-topbar{position:sticky;top:22px;z-index:8;background:var(--bg);padding:6px 16px 14px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line)}
+.app-topbar .back{width:34px;height:34px;border-radius:50%;background:var(--cream-100);display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--ink-900);flex:none}
+.app-topbar h1{font-size:1.15rem;margin:0}
+.app-topbar .sub{font-size:.72rem;color:var(--ink-500)}
+.app-body{padding:16px 16px 96px}
+.app-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow)}
+.app-list-card{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
+.app-list-card .ic{width:42px;height:42px;border-radius:12px;background:var(--cream-100);display:flex;align-items:center;justify-content:center;flex:none;font-size:1.1rem}
+.app-list-card .meta{flex:1;min-width:0}
+.app-list-card .meta strong{display:block;font-size:.9rem}
+.app-list-card .meta span{font-size:.76rem;color:var(--ink-500)}
+.app-hero-card{border-radius:20px;padding:20px;background:linear-gradient(150deg,var(--maroon-900),var(--maroon-700));color:#fff}
+.app-hero-card .num{font-family:var(--serif);font-size:1.7rem}
+.app-chip-row{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.app-chip{flex:none;padding:8px 14px;border-radius:999px;background:var(--cream-100);font-size:.78rem;font-weight:600;white-space:nowrap}
+.app-chip.active{background:var(--maroon-700);color:#fff}
+.app-bottom-nav{position:fixed;left:0;right:0;bottom:0;max-width:412px;margin:0 auto;background:var(--surface);border-top:1px solid var(--line);display:flex;padding:8px 4px calc(8px + env(safe-area-inset-bottom,0px));z-index:10}
+@media(min-width:601px){.app-bottom-nav{position:absolute}}
+.app-bottom-nav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none;color:var(--ink-500);font-size:.63rem;padding:6px 2px;border-radius:12px;font-weight:600}
+.app-bottom-nav a.active{color:var(--maroon-700)}
+.app-bottom-nav a svg{width:21px;height:21px}
+.app-fab{position:absolute;right:18px;bottom:80px;width:52px;height:52px;border-radius:50%;background:var(--gold-500);color:var(--ink-900);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 22px -6px rgba(0,0,0,.4);text-decoration:none;font-size:1.4rem;z-index:9}
+.app-sheet{background:var(--surface);border-radius:20px 20px 0 0;padding:18px 16px 24px;margin-top:auto}
+.app-sheet .handle{width:38px;height:4px;background:var(--line);border-radius:99px;margin:0 auto 14px}
+.app-progress{display:flex;gap:5px;margin-bottom:18px}
+.app-progress i{flex:1;height:4px;border-radius:99px;background:var(--cream-200)}
+.app-progress i.on{background:var(--gold-500)}
+.applink-btn{display:block;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;text-decoration:none;color:var(--ink-900);text-align:center;font-weight:700;font-size:.86rem}
+.role-select-card{border:2px solid var(--line);border-radius:18px;padding:16px;display:flex;align-items:center;gap:12px;cursor:pointer;background:var(--surface)}
+.role-select-card.on{border-color:var(--gold-500);background:var(--cream-100)}
+.splash-screen{min-height:100vh;background:linear-gradient(165deg,var(--maroon-900),var(--maroon-700));color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding:40px}
+.splash-mark{width:96px;height:96px;border-radius:26px;background:linear-gradient(155deg,var(--gold-300),var(--gold-600));display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:2.6rem;color:var(--maroon-900);font-weight:700}
+
+/* --- presentation mode --- */
+.present-bar{position:sticky;top:0;z-index:30;background:var(--ink-900);color:var(--cream-50);display:flex;align-items:center;gap:12px;padding:10px 18px;flex-wrap:wrap}
+.present-bar select,.present-bar a{color:var(--cream-50)}
+.present-bar select{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);border-radius:8px;padding:6px 8px}
+.present-benefit{background:var(--cream-100);border-left:4px solid var(--gold-500);padding:14px 18px;margin:0}
+.journey-card{padding:22px;display:flex;flex-direction:column;gap:10px;height:100%}
+.journey-card .n{font-family:var(--serif);font-size:.78rem;color:var(--gold-600)}
+
+/* --- responsive fix: header nav must wrap, never overflow, below desktop width --- */
+html,body{overflow-x:hidden}
+@media(max-width:980px){
+  header.site .bar{flex-direction:column;align-items:flex-start;gap:10px}
+  nav.main{width:100%}
+  .bar-tools{width:100%;justify-content:flex-start;flex-wrap:wrap}
+}
+</style>
+<body>
+<a href="#main" class="skiplink">Skip to content</a>
+<div id="app"></div>
+
+<script>
+/* ============ DATA (all demo / fictional) ============ */
+var VERIFIED = {
+  legalName:"Ushankar Charitable & Educational Trust",
+  regNo:"MP432022022a1410633",
+  regDate:"10 April 2022",
+  office:"Shivaji Nagar, Sagar (Madhya Pradesh) — 470002",
+  phones:["+91 94069 30779","+91 97635 68926"],
+  emails:["ushankartrust@gmail.com"],
+  causes:["Education for underprivileged children","Free healthcare camps & awareness","Women empowerment programs","Nutrition distribution","Livelihood support","Orphanage & elderly care services"],
+  places:["Sagar (Shivaji Nagar, Old RTO Road, Tilli Road)","Amarkantak, Anuppur district","Chitrakoot"],
+  source:"ushankartrust.org (fetched 3 Aug 2026)"
+};
+var UNVERIFIED_NOTE = "PAN, specific 12A/80G approval numbers & validity, FCRA status and trustee names were not published on the public website and require the Trust's registration documents.";
+
+function uid(p){ return p+"-"+Math.floor(1e6+ (STATE.seed = (STATE.seed*9301+49297)%233280) / 233280 * 9e5); }
+
+function seedDB(){
+  return {
+    campaigns:[
+      {id:"c1",title_en:"School Kits for Sagar Children",title_hi:"सागर के बच्चों हेतु स्कूल किट",cat:"Education",target:400000,raised:268500,img:"📚",desc_en:"Notebooks, uniforms and shoes for children from underprivileged families in Sagar district ahead of the new academic term. (Demo Data)",desc_hi:"सागर जिले के वंचित परिवारों के बच्चों के लिए नई कक्षा शुरू होने से पहले कॉपियाँ, वर्दी और जूते। (डेमो डेटा)"},
+      {id:"c2",title_en:"Free Health Camp — Chitrakoot",title_hi:"निःशुल्क स्वास्थ्य शिविर — चित्रकूट",cat:"Healthcare",target:250000,raised:96000,img:"🩺",desc_en:"General check-ups, medicines and eye-care screening for villages around Chitrakoot. (Demo Data)",desc_hi:"चित्रकूट के आसपास के गाँवों में सामान्य जाँच, दवाइयाँ और नेत्र-परीक्षण शिविर। (डेमो डेटा)"},
+      {id:"c3",title_en:"Women's Livelihood Circle",title_hi:"महिला आजीविका समूह",cat:"Livelihood",target:300000,raised:151200,img:"🧵",desc_en:"Tailoring and micro-enterprise training for women in Sagar and Anuppur. (Demo Data)",desc_hi:"सागर व अनूपपुर की महिलाओं हेतु सिलाई व लघु-उद्यम प्रशिक्षण। (डेमो डेटा)"},
+      {id:"c4",title_en:"Elder Care Nutrition Drive",title_hi:"वरिष्ठजन पोषण अभियान",cat:"Nutrition",target:180000,raised:143000,img:"🍲",desc_en:"Monthly nutrition support for elders at the Trust's care programme. (Demo Data)",desc_hi:"ट्रस्ट के देखभाल कार्यक्रम में वरिष्ठजनों हेतु मासिक पोषण सहायता। (डेमो डेटा)"}
+    ],
+    events:[
+      {id:"e1",title:"Health Camp — Old RTO Road, Sagar",date:"2026-08-22",branch:"Sagar",status:"approved",budget:45000,volunteers:8,category:"Healthcare"},
+      {id:"e2",title:"Back-to-School Kit Distribution",date:"2026-09-05",branch:"Sagar",status:"pending",budget:62000,volunteers:12,category:"Education"},
+      {id:"e3",title:"Nutrition Camp — Chitrakoot",date:"2026-09-14",branch:"Chitrakoot",status:"pending",budget:38000,volunteers:6,category:"Nutrition"}
+    ],
+    branches:["Sagar (HQ)","Chitrakoot","Amarkantak"],
+    donor:{name:"Demo Donor",phone:"98xxxxxx10",email:"demo.donor@example.com",pan:"",address:""},
+    donations:[
+      {id:"d1001",txn:"TXN-DEMO-88213",date:"2026-06-11",amount:2100,campaign:"General / Corpus Fund",mode:"UPI",status:"eligible",form10bd:false,receiptNo:"UC/2526/0142"},
+      {id:"d1002",txn:"TXN-DEMO-77410",date:"2026-05-02",amount:5000,campaign:"School Kits for Sagar Children",mode:"Card",status:"filed",form10bd:true,receiptNo:"UC/2526/0098"}
+    ],
+    membership:{status:"none"},
+    beneficiaryCases:[
+      {id:"B-104",name:"Demo Beneficiary (Fictional)",category:"Medical assistance",branch:"Chitrakoot",stage:"Verification",consent:true},
+      {id:"B-107",name:"Demo Beneficiary (Fictional)",category:"Educational support",branch:"Sagar",stage:"Trustee approval",consent:true}
+    ],
+    proposals: {} // filled from events approved/pending
+  };
+}
+function loadDB(){
+  try{ var s = localStorage.getItem('sevasetu_db'); if(s) return JSON.parse(s); }catch(e){}
+  return seedDB();
+}
+function saveDB(){ try{ localStorage.setItem('sevasetu_db', JSON.stringify(DB)); }catch(e){} }
+var DB = loadDB();
+STATE_INIT();
+function STATE_INIT(){}
+var STATE = { lang: localStorage.getItem('sevasetu_lang')||'en', role: localStorage.getItem('sevasetu_role')||'public', donorAuthed:false, seed:42, cart:null, flash:null };
+
+/* ============ i18n ============ */
+var I18N = {
+  en:{ nav_home:"Home", nav_about:"About", nav_causes:"Causes", nav_events:"Events", nav_impact:"Impact", nav_branches:"Branches", nav_reports:"Annual Reports", nav_reg:"Registrations", nav_volunteer:"Volunteer", nav_member:"Membership", nav_donate:"Donate", nav_csr:"CSR", nav_contact:"Contact",
+    hero_hi_line:"सेवा, सहयोग और प्रभाव का एकीकृत डिजिटल मंच",
+    hero_title:"One Trust. One Mission. One Digital Platform.",
+    hero_lead:"Your support, someone's future — donate, volunteer or track impact in one transparent home for every donor, volunteer, member and branch of Ushankar Charitable & Educational Trust.",
+    cta_donate:"Donate Now", cta_volunteer:"Become a Volunteer", cta_member:"Become a Member", donate:"Donate", raised:"raised of", view_campaign:"View campaign", view_all:"View all", from_site:"From Trust website",
+    hb_verified:"Registered Trust, verified details", hb_receipt:"Instant, verifiable receipts", hb_branches:"4 branches, one connected mission",
+    stat_raised:"Raised across active campaigns", stat_branches_n:"branches", stat_causes_n:"focus areas", stat_causes_l:"Education, health, livelihood & more",
+    h_causes:"Where your support goes", h_campaigns_eyebrow:"Give with purpose", h_campaigns:"Active Campaigns",
+    h_impact_eyebrow:"From donation to impact", h_impact:"What your generosity has made possible", h_impact_sub:"Every figure below is Demo Data, shown to illustrate how the Trust's real numbers would appear once the platform is live.",
+    h_feed_eyebrow:"On the ground", h_feed:"Latest field activity", h_transparency_eyebrow:"Trust, backed by proof", h_transparency:"Donor Transparency",
+    demo_alloc_note:"Illustrative fund-allocation split — Demo Data. Real utilisation figures will be published once audited financials are available.",
+    h_branches_eyebrow:"One connected mission", h_branches:"Where the Trust works", view_branch_details:"View branch details",
+    h_testimonial_eyebrow:"In their words", h_testimonial:"Supporter stories",
+    h_reports:"Annual Reports & Compliance", h_reports_sub:"Registration, 12A/80G status and audited reports, all in one place once available.",
+    h_csr:"CSR Partnerships", h_csr_sub:"Co-fund a branch programme or sponsor a campaign target as part of your company's CSR mandate.", h_csr_cta:"Discuss a partnership",
+    h_app_eyebrow:"Product 2 — Mobile App", h_app_title:"One App. Every Seva Journey.", h_app_sub:"Donate, volunteer, check in at events and track your impact — the same Trust, in your pocket.", h_app_cta:"Open Mobile App Preview",
+    h_volunteer_callout:"हर शाखा, एक connected mission", h_volunteer_callout_sub:"Volunteers power every camp, drive and distribution — join a shift near you.",
+    h_subscribe:"Stay close to the mission", h_subscribe_sub:"Get WhatsApp updates on new campaigns and field stories.", h_subscribe_ph:"WhatsApp / mobile number", h_subscribe_cta:"Subscribe",
+    h_seeall:"See how the platform works, end to end", h_seeall_sub:"Walk through the donor, branch or trustee journey — or open the full client presentation mode.", h_seeall_cta:"Open presentation mode"
+  },
+  hi:{ nav_home:"होम", nav_about:"परिचय", nav_causes:"कार्यक्षेत्र", nav_events:"आयोजन", nav_impact:"प्रभाव", nav_branches:"शाखाएँ", nav_reports:"वार्षिक रिपोर्ट", nav_reg:"पंजीकरण", nav_volunteer:"स्वयंसेवा", nav_member:"सदस्यता", nav_donate:"दान करें", nav_csr:"सीएसआर", nav_contact:"संपर्क",
+    hero_hi_line:"सेवा, सहयोग और प्रभाव का एकीकृत डिजिटल मंच",
+    hero_title:"दान से प्रभाव तक — भरोसा केवल शब्दों से नहीं, प्रमाण से",
+    hero_lead:"आपका सहयोग, किसी का भविष्य — उशंकर चैरिटेबल एंड एजुकेशनल ट्रस्ट के हर दानदाता, स्वयंसेवक, सदस्य और शाखा के लिए एक पारदर्शी डिजिटल घर।",
+    cta_donate:"अभी दान करें", cta_volunteer:"स्वयंसेवक बनें", cta_member:"सदस्य बनें", donate:"दान करें", raised:"जुटाए, लक्ष्य", view_campaign:"अभियान देखें", view_all:"सभी देखें", from_site:"ट्रस्ट वेबसाइट से",
+    hb_verified:"पंजीकृत ट्रस्ट, सत्यापित विवरण", hb_receipt:"तुरंत, सत्यापन-योग्य रसीदें", hb_branches:"4 शाखाएँ, एक connected mission",
+    stat_raised:"सक्रिय अभियानों में जुटाई गई राशि", stat_branches_n:"शाखाएँ", stat_causes_n:"कार्यक्षेत्र", stat_causes_l:"शिक्षा, स्वास्थ्य, आजीविका एवं अन्य",
+    h_causes:"आपका सहयोग कहाँ पहुँचता है", h_campaigns_eyebrow:"उद्देश्य के साथ दान करें", h_campaigns:"सक्रिय अभियान",
+    h_impact_eyebrow:"दान से प्रभाव तक", h_impact:"आपकी उदारता ने क्या संभव बनाया", h_impact_sub:"नीचे दिए गए सभी आँकड़े डेमो डेटा हैं — यह दर्शाने हेतु कि मंच लाइव होने पर ट्रस्ट के वास्तविक आँकड़े किस प्रकार दिखेंगे।",
+    h_feed_eyebrow:"ज़मीन पर सेवा", h_feed:"नवीनतम फील्ड गतिविधियाँ", h_transparency_eyebrow:"भरोसा, प्रमाण के साथ", h_transparency:"दानदाता पारदर्शिता",
+    demo_alloc_note:"उदाहरण हेतु निधि-आवंटन विभाजन — डेमो डेटा। ऑडिटेड वित्तीय विवरण उपलब्ध होने पर वास्तविक आँकड़े प्रकाशित किए जाएँगे।",
+    h_branches_eyebrow:"एक connected mission", h_branches:"ट्रस्ट कहाँ कार्यरत है", view_branch_details:"शाखा विवरण देखें",
+    h_testimonial_eyebrow:"उन्हीं की ज़ुबानी", h_testimonial:"सहयोगियों की कहानियाँ",
+    h_reports:"वार्षिक रिपोर्ट एवं अनुपालन", h_reports_sub:"पंजीकरण, 12A/80G स्थिति एवं ऑडिटेड रिपोर्ट — उपलब्ध होते ही एक ही स्थान पर।",
+    h_csr:"सीएसआर सहभागिता", h_csr_sub:"अपनी कंपनी के सीएसआर दायित्व के अंतर्गत किसी शाखा कार्यक्रम या अभियान लक्ष्य को सह-वित्तपोषित करें।", h_csr_cta:"सहभागिता हेतु चर्चा करें",
+    h_app_eyebrow:"उत्पाद 2 — मोबाइल ऐप", h_app_title:"सेवा, सदस्यता और सहयोग का डिजिटल मंच", h_app_sub:"दान करें, स्वयंसेवा करें, कार्यक्रमों में चेक-इन करें और अपना प्रभाव देखें — वही ट्रस्ट, आपकी जेब में।", h_app_cta:"मोबाइल ऐप प्रीव्यू खोलें",
+    h_volunteer_callout:"हर शाखा, एक connected mission", h_volunteer_callout_sub:"हर शिविर, अभियान और वितरण को स्वयंसेवक शक्ति देते हैं — अपने निकट एक शिफ्ट से जुड़ें।",
+    h_subscribe:"मिशन से जुड़े रहें", h_subscribe_sub:"नए अभियानों व फील्ड कहानियों की व्हाट्सएप अपडेट पाएं।", h_subscribe_ph:"व्हाट्सएप / मोबाइल नंबर", h_subscribe_cta:"सब्सक्राइब करें",
+    h_seeall:"सेवा का हर कदम, अब पारदर्शी", h_seeall_sub:"दानदाता, शाखा या न्यासी की यात्रा देखें — या पूर्ण क्लाइंट प्रेजेंटेशन मोड खोलें।", h_seeall_cta:"प्रेजेंटेशन मोड खोलें"
+  }
+};
+function t(k){ return (I18N[STATE.lang]&&I18N[STATE.lang][k]) || I18N.en[k] || k; }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+function inr(n){ n=Math.round(n); var s=n.toString(), last3=s.slice(-3), rest=s.slice(0,-3); if(rest!=='') last3=','+last3; var formatted = rest.replace(/\B(?=(\d{2})+(?!\d))/g, ",") + last3; return '₹'+formatted; }
+function INR_WORDS(n){
+  var ones=["","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten","Eleven","Twelve","Thirteen","Fourteen","Fifteen","Sixteen","Seventeen","Eighteen","Nineteen"];
+  var tens=["","","Twenty","Thirty","Forty","Fifty","Sixty","Seventy","Eighty","Ninety"];
+  function two(n){ if(n<20) return ones[n]; return tens[Math.floor(n/10)]+(n%10?" "+ones[n%10]:""); }
+  function three(n){ if(n>99) return ones[Math.floor(n/100)]+" Hundred"+(n%100?" "+two(n%100):""); return two(n); }
+  if(n===0) return "Zero Rupees Only";
+  var crore=Math.floor(n/10000000); n%=10000000;
+  var lakh=Math.floor(n/100000); n%=100000;
+  var thousand=Math.floor(n/1000); n%=1000;
+  var hundred=n;
+  var parts=[];
+  if(crore) parts.push(three(crore)+" Crore");
+  if(lakh) parts.push(three(lakh)+" Lakh");
+  if(thousand) parts.push(three(thousand)+" Thousand");
+  if(hundred) parts.push(three(hundred));
+  return parts.join(" ")+" Rupees Only";
+}
+function fmtDate(d){ var dt=new Date(d+"T00:00:00"); if(isNaN(dt)) return d; return dt.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'}); }
+
+/* ============ ROUTER ============ */
+var ROUTES = [];
+function route(pattern, fn){ ROUTES.push({pattern:pattern, fn:fn}); }
+function matchRoute(hash){
+  var path = hash.replace(/^#/,'') || '/';
+  var pParts = path.split('/').filter(Boolean);
+  for(var i=0;i<ROUTES.length;i++){
+    var r = ROUTES[i]; var rParts = r.pattern.split('/').filter(Boolean);
+    if(rParts.length!==pParts.length) continue;
+    var params={}, ok=true;
+    for(var j=0;j<rParts.length;j++){
+      if(rParts[j][0]===':') params[rParts[j].slice(1)] = decodeURIComponent(pParts[j]);
+      else if(rParts[j]!==pParts[j]) { ok=false; break; }
+    }
+    if(ok) return {fn:r.fn, params:params};
+  }
+  return null;
+}
+function go(hash){ location.hash = hash; }
+var APP_TITLE='', APP_SUB='', APP_BACK=null;
+function isAppPath(h){ return (h||'').replace(/^#/,'').indexOf('/app')===0; }
+function render(){
+  APP_TITLE=''; APP_SUB=''; APP_BACK=null;
+  var m = matchRoute(location.hash);
+  var html;
+  try{
+    html = m ? m.fn(m.params) : notFound();
+  }catch(e){ html = '<div class="container" style="padding:60px 0"><h2>Something went wrong in this demo screen</h2><p class="muted">'+esc(e.message)+'</p></div>'; }
+  document.body.className = isAppPath(location.hash) ? 'app-mode' : '';
+  document.getElementById('app').innerHTML = isAppPath(location.hash) ? appShell(html) : shell(html);
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange', render);
+window.addEventListener('DOMContentLoaded', function(){ if(!location.hash) location.hash='#/'; render(); });
+
+/* ============ JOURNEYS (Presentation Mode) ============ */
+var JOURNEYS = [
+  {key:'website', label:'Public Website', benefit:{en:'A warm, transparent front door — causes, campaigns and impact anyone can see before they give.',hi:'एक भरोसेमंद डिजिटल द्वार — दान करने से पहले हर कोई कारण, अभियान और प्रभाव देख सकता है।'}, start:'#/', role:'public'},
+  {key:'donor', label:'Donor Journey', benefit:{en:'Donate in under two minutes, receive an instant receipt, and track the impact of every contribution.',hi:'दो मिनट से कम में दान करें, तुरंत रसीद पाएं और अपने हर योगदान का प्रभाव देखें।'}, start:'#/donor', role:'donor', authDonor:true},
+  {key:'member', label:'Member Journey', benefit:{en:'Apply, get verified, and carry a digital membership card — renewals and certificates, all in one place.',hi:'आवेदन करें, सत्यापित हों और डिजिटल सदस्यता कार्ड पाएं — नवीनीकरण व प्रमाणपत्र एक ही जगह।'}, start:'#/member/apply', role:'public'},
+  {key:'volunteer', label:'Volunteer Journey', benefit:{en:'Find a shift, check in by QR, and walk away with hours, badges and a certificate that mean something.',hi:'शिफ्ट चुनें, QR से चेक-इन करें, और सार्थक घंटे, बैज व प्रमाणपत्र पाएं।'}, start:'#/volunteer', role:'volunteer'},
+  {key:'branch', label:'Branch Operations', benefit:{en:'Plan, approve, execute and close every field activity — with evidence and an audit history behind it.',hi:'हर गतिविधि की योजना, स्वीकृति, क्रियान्वयन और समापन — प्रमाण व ऑडिट इतिहास सहित।'}, start:'#/branch/dashboard', role:'branch'},
+  {key:'trustee', label:'Trustee Dashboard', benefit:{en:'One screen for donations, approvals, branch performance and compliance deadlines — no spreadsheet required.',hi:'दान, स्वीकृतियाँ, शाखा प्रदर्शन व अनुपालन तिथियाँ — एक ही स्क्रीन पर।'}, start:'#/trustee/dashboard', role:'trustee'},
+  {key:'receipt', label:'Receipt & Certificate Centre', benefit:{en:'An instant, verifiable receipt for every donor — and an honest, correct path to Form 10BE.',hi:'हर दानदाता हेतु तुरंत, सत्यापन-योग्य रसीद — तथा फॉर्म 10BE तक ईमानदार, सही प्रक्रिया।'}, start:'#/donor/receipt/d1002', role:'donor', authDonor:true},
+  {key:'impact', label:'Impact & Transparency', benefit:{en:'Every rupee traceable to a cause, a campaign, and a story the Trust can stand behind.',hi:'हर रुपया किसी कारण, अभियान और कहानी तक जुड़ा — जिसके पीछे ट्रस्ट खड़ा हो सके।'}, start:'#/impact', role:'public'},
+  {key:'admin', label:'Admin Management', benefit:{en:'Role-specific dashboards for trustees, accountants, coordinators and content managers — everyone sees only what they need.',hi:'न्यासी, लेखाकार, समन्वयक व कंटेंट मैनेजर हेतु भूमिका-आधारित डैशबोर्ड — हर किसी को केवल ज़रूरी जानकारी।'}, start:'#/dashboard/super-admin', role:'super_admin'}
+];
+function journeyBenefit(j){ return j.benefit[STATE.lang] || j.benefit.en; }
+
+/* ============ SHELL (Product 1: Website) ============ */
+function navLink(hash,label){
+  var current = location.hash||'#/';
+  var cls = current===hash ? 'active' : '';
+  return '<a class="'+cls+'" href="'+hash+'">'+label+'</a>';
+}
+function publicNav(){
+  return navLink('#/','' + t('nav_home')) + navLink('#/about',t('nav_about')) + navLink('#/causes',t('nav_causes')) +
+    navLink('#/events',t('nav_events')) + navLink('#/impact',t('nav_impact')) + navLink('#/branches',t('nav_branches')) +
+    navLink('#/reports',t('nav_reports')) + navLink('#/registrations',t('nav_reg')) + navLink('#/volunteer-with-us',t('nav_volunteer')) +
+    navLink('#/membership',t('nav_member')) + navLink('#/csr',t('nav_csr')) + navLink('#/contact',t('nav_contact'));
+}
+var ROLE_LABELS = {public:'Public visitor',donor:'Donor (view as)',volunteer:'Volunteer/Member (view as)',branch:'Branch Manager (view as)',trustee:'Trustee (view as)',
+  accountant:'Accountant (view as)',volunteer_coordinator:'Volunteer Coordinator (view as)',content_manager:'Content Manager (view as)',super_admin:'Super Admin (view as)'};
+function portalNav(){
+  var links = {
+    donor:[['#/donor','Dashboard'],['#/donor/preferences','Preferences']],
+    volunteer:[['#/volunteer','Volunteer Home'],['#/volunteer/shifts','Shifts & Events'],['#/volunteer/hours','Hours & Certificates']],
+    branch:[['#/branch/dashboard','Branch Dashboard'],['#/branch/event/new','New Event Proposal']],
+    trustee:[['#/trustee/dashboard','Command Centre'],['#/trustee/approvals','Approvals']],
+    accountant:[['#/dashboard/accountant','Accountant Dashboard']],
+    volunteer_coordinator:[['#/dashboard/volunteer-coordinator','Coordinator Dashboard']],
+    content_manager:[['#/dashboard/content-manager','Content Dashboard']],
+    super_admin:[['#/dashboard/super-admin','Super Admin']]
+  };
+  var arr = links[STATE.role]||[];
+  return arr.map(function(l){ return navLink(l[0], l[1]); }).join('');
+}
+function presentBar(){
+  if(!STATE.presenting) return '';
+  var j = JOURNEYS.find(function(x){return x.key===STATE.journey;}) || JOURNEYS[0];
+  return '<div class="present-bar no-print"><strong>🎤 Presenting:</strong> '+esc(j.label)+
+    '<select onchange="ACTIONS.jumpJourney({key:this.value})" aria-label="Switch journey">'+JOURNEYS.map(function(x){return '<option value="'+x.key+'"'+(x.key===j.key?' selected':'')+'>'+x.label+'</option>';}).join('')+'</select>' +
+    '<a href="#/present" onclick="STATE.presenting=false" style="margin-left:auto">Exit presentation</a></div>' +
+    '<p class="present-benefit no-print">'+esc(journeyBenefit(j))+'</p>';
+}
+function shell(inner){
+  var roleOptions = Object.keys(ROLE_LABELS).map(function(r){
+    return '<option value="'+r+'"'+(STATE.role===r?' selected':'')+'>'+ROLE_LABELS[r]+'</option>';
+  }).join('');
+  return '' +
+  '<header class="site"><div class="bar">' +
+    '<a class="brand" href="#/">' +
+      '<span class="mark">उ</span>' +
+      '<span><span class="name">Ushankar SevaSetu</span><br><span class="tagline">'+esc(VERIFIED.legalName)+' · Concept Prototype</span></span>' +
+    '</a>' +
+    '<nav class="main">'+(STATE.role==='public'?publicNav():portalNav())+'</nav>' +
+    '<div class="bar-tools">' +
+      '<span class="role-chip">Viewing as: '+STATE.role.replace('_',' ')+'</span>' +
+      '<select onchange="setRole(this.value)" aria-label="Switch portal role">'+roleOptions+'</select>' +
+      '<div class="langtoggle" role="group" aria-label="Language">' +
+        '<button class="'+(STATE.lang==='en'?'active':'')+'" onclick="setLang(\'en\')">EN</button>' +
+        '<button class="'+(STATE.lang==='hi'?'active':'')+'" onclick="setLang(\'hi\')">हिं</button>' +
+      '</div>' +
+      '<a class="btn btn-ghost btn-sm no-print" href="#/present" title="Client presentation mode">🎤 Present</a>' +
+      '<a class="btn btn-ghost btn-sm no-print" href="#/app/onboarding/splash" title="Open the mobile app prototype">📱 App</a>' +
+      '<a class="btn btn-gold btn-sm no-print" href="#/donate">'+t('cta_donate')+'</a>' +
+    '</div>' +
+  '</div></header>' +
+  presentBar() +
+  '<div class="watermark-band no-print" style="margin:10px 20px;border-radius:8px"><span>⚠</span><span><strong>Concept prototype</strong> for Ushankar Charitable &amp; Educational Trust — all donations, receipts, names and figures on this site are <strong>Demo Data</strong>. No real payment is processed. Not the Trust\'s live platform.</span></div>' +
+  '<main id="main">'+inner+'</main>' +
+  footer();
+}
+function footer(){
+  return '<footer class="foot"><div class="container">' +
+    '<div><h4>Ushankar SevaSetu</h4><p style="color:var(--cream-100);opacity:.85">'+esc(VERIFIED.legalName)+'<br>'+esc(VERIFIED.office)+'</p>' +
+    '<p style="opacity:.7;font-size:.78rem">Reg. No. '+esc(VERIFIED.regNo)+' (as published, '+esc(VERIFIED.regDate)+') — Trust to confirm against original certificate.</p></div>' +
+    '<div><h4>Platform</h4>' + ['#/about;About','#/registrations;Registrations & Certificates','#/reports;Annual Reports','#/csr;CSR Partnerships'].map(function(x){var p=x.split(';');return '<p><a href="'+p[0]+'">'+p[1]+'</a></p>';}).join('') + '</div>' +
+    '<div><h4>Get involved</h4>' + ['#/donate;Donate','#/volunteer-with-us;Volunteer','#/membership;Become a Member','#/login;Donor Login'].map(function(x){var p=x.split(';');return '<p><a href="'+p[0]+'">'+p[1]+'</a></p>';}).join('') + '</div>' +
+    '<div><h4>Policies</h4>' + ['#/privacy;Privacy Policy','#/refund-policy;Refund & Cancellation','#/terms;Terms & Donor Disclosures','#/contact;Contact'].map(function(x){var p=x.split(';');return '<p><a href="'+p[0]+'">'+p[1]+'</a></p>';}).join('') + '</div>' +
+  '</div><div class="legal">This is a concept sales prototype prepared for review by Ushankar Charitable & Educational Trust. It is not connected to any live payment gateway, bank account or government filing system. Facts about the Trust are sourced from '+esc(VERIFIED.source)+' and are marked verified/unverified accordingly throughout.</div></footer>';
+}
+function setLang(l){ STATE.lang=l; localStorage.setItem('sevasetu_lang',l); render(); }
+function setRole(r){ STATE.role=r; localStorage.setItem('sevasetu_role',r);
+  var home = {public:'#/',donor:(STATE.donorAuthed?'#/donor':'#/login'),volunteer:'#/volunteer',branch:'#/branch/dashboard',trustee:'#/trustee/dashboard',
+    accountant:'#/dashboard/accountant', volunteer_coordinator:'#/dashboard/volunteer-coordinator', content_manager:'#/dashboard/content-manager', super_admin:'#/dashboard/super-admin'};
+  go(home[r]||'#/'); }
+
+/* ============ SMALL UI HELPERS ============ */
+function motif(){ return '<div class="divider-motif" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="3"/></svg>—✦—<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="3"/></svg></div>'; }
+function statusPill(s){
+  var map={approved:['pill-green','Approved'],pending:['pill-gold','Pending'],rejected:['pill-red','Rejected'],
+    eligible:['pill-gold','Eligible for 10BD'],filed:['pill-green','10BD Filed'],available:['pill-green','10BE Available'],
+    verification:['pill-gold','Verification'],closed:['pill-neutral','Closed']};
+  var v = map[s]||['pill-neutral',s];
+  return '<span class="pill '+v[0]+'">'+v[1]+'</span>';
+}
+
+/* ============ ILLUSTRATION LIBRARY ============
+   Original flat-icon illustrations (not photography) — deliberately used instead of stock
+   photos so nothing here can be mistaken for a real photograph of a real beneficiary. */
+var ILLUS = {
+  education:'<svg viewBox="0 0 48 48" fill="none"><path d="M6 18 24 10l18 8-18 8L6 18Z" fill="var(--gold-500)"/><path d="M14 22v8c0 3 4.5 6 10 6s10-3 10-6v-8" stroke="var(--maroon-700)" stroke-width="2.4" stroke-linecap="round"/><path d="M40 19v9" stroke="var(--maroon-700)" stroke-width="2.4" stroke-linecap="round"/></svg>',
+  healthcare:'<svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="17" fill="var(--gold-300)" opacity=".5"/><path d="M24 14v20M14 24h20" stroke="var(--maroon-700)" stroke-width="4" stroke-linecap="round"/></svg>',
+  women:'<svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="14" r="6" fill="var(--maroon-700)"/><path d="M12 40c0-8 5.4-14 12-14s12 6 12 14" stroke="var(--maroon-700)" stroke-width="2.4" stroke-linecap="round"/><path d="M17 28l-4 8M31 28l4 8" stroke="var(--gold-600)" stroke-width="2" stroke-linecap="round"/></svg>',
+  nutrition:'<svg viewBox="0 0 48 48" fill="none"><path d="M10 22a14 8 0 0 0 28 0Z" fill="var(--gold-500)"/><path d="M10 22a14 8 0 0 1 28 0" stroke="var(--maroon-700)" stroke-width="2.4"/><path d="M24 22V10" stroke="var(--maroon-700)" stroke-width="2.4" stroke-linecap="round"/></svg>',
+  livelihood:'<svg viewBox="0 0 48 48" fill="none"><rect x="10" y="20" width="28" height="14" rx="3" fill="var(--gold-300)" opacity=".6"/><path d="M14 20v-3a4 4 0 0 1 4-4h12a4 4 0 0 1 4 4v3" stroke="var(--maroon-700)" stroke-width="2.4"/><circle cx="24" cy="27" r="3" stroke="var(--maroon-700)" stroke-width="2"/></svg>',
+  eldercare:'<svg viewBox="0 0 48 48" fill="none"><circle cx="18" cy="14" r="5" fill="var(--maroon-700)"/><circle cx="32" cy="16" r="4" fill="var(--gold-600)"/><path d="M8 38c0-7 5-12 11-12 4 0 7 2 9 5c2-3 5-5 9-5c5 0 9 4 9 9" stroke="var(--maroon-700)" stroke-width="2.2" stroke-linecap="round"/></svg>',
+  volunteers:'<svg viewBox="0 0 48 48" fill="none"><circle cx="16" cy="16" r="5" fill="var(--gold-600)"/><circle cx="32" cy="16" r="5" fill="var(--maroon-700)"/><path d="M6 38c0-7 4.5-12 10-12M42 38c0-7-4.5-12-10-12" stroke="var(--maroon-700)" stroke-width="2.2" stroke-linecap="round"/><path d="M16 38c0-6 3.6-10 8-10s8 4 8 10" stroke="var(--gold-600)" stroke-width="2.2" stroke-linecap="round"/></svg>',
+  community:'<svg viewBox="0 0 48 48" fill="none"><path d="M8 34 24 8l16 26H8Z" fill="var(--gold-300)" opacity=".55"/><path d="M8 34 24 8l16 26" stroke="var(--maroon-700)" stroke-width="2.2" stroke-linejoin="round"/><path d="M18 34V24h12v10" stroke="var(--maroon-700)" stroke-width="2.2"/></svg>',
+  event:'<svg viewBox="0 0 48 48" fill="none"><rect x="8" y="12" width="32" height="26" rx="4" fill="var(--gold-300)" opacity=".5"/><rect x="8" y="12" width="32" height="26" rx="4" stroke="var(--maroon-700)" stroke-width="2.2"/><path d="M8 20h32M16 8v8M32 8v8" stroke="var(--maroon-700)" stroke-width="2.2" stroke-linecap="round"/></svg>',
+  receipt:'<svg viewBox="0 0 48 48" fill="none"><path d="M12 6h24v36l-4-3-4 3-4-3-4 3-4-3-4 3V6Z" fill="var(--gold-300)" opacity=".5" stroke="var(--maroon-700)" stroke-width="2"/><path d="M18 16h12M18 23h12M18 30h8" stroke="var(--maroon-700)" stroke-width="2" stroke-linecap="round"/></svg>',
+  transparency:'<svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="16" stroke="var(--maroon-700)" stroke-width="2.2"/><path d="M24 15v9l6 4" stroke="var(--gold-600)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  shield:'<svg viewBox="0 0 48 48" fill="none"><path d="M24 6 38 12v11c0 10-6 17-14 19-8-2-14-9-14-19V12L24 6Z" fill="var(--gold-300)" opacity=".5" stroke="var(--maroon-700)" stroke-width="2.2"/><path d="M17 24l5 5 9-11" stroke="var(--maroon-700)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+};
+function illus(key,size){ return '<span class="illus-badge'+(size==='lg'?' lg':'')+'">'+(ILLUS[key]||ILLUS.community)+'</span>'; }
+
+/* ============ APP SHELL (Product 2: Mobile App) ============ */
+var APP_NAV_ICONS = {
+  home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1v-8Z"/></svg>',
+  campaigns:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 21V4l6 3 6-3 4 2v13l-4-2-6 3-6-3Z"/></svg>',
+  donate:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.6-9.5-9C.7 8.4 2.5 4 6.6 4c2 0 3.6 1.2 4.4 2.6C11.8 5.2 13.4 4 15.4 4 19.5 4 21.3 8.4 19.5 12 17 16.4 12 21 12 21Z"/></svg>',
+  history:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/><path d="M12 8v5l3 2"/></svg>',
+  profile:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>',
+  opportunities:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18"/></svg>',
+  hours:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>',
+  card:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg>',
+  bell:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 10a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6Z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>',
+  plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M6 7l1 13a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-13"/></svg>',
+  events:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+  approvals:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>',
+  reports:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M12 20V4M20 20v-7"/></svg>'
+};
+function appIcon(k){ return APP_NAV_ICONS[k]||APP_NAV_ICONS.home; }
+var APP_BOTTOM_NAV = {
+  donor:[['#/app/donor/home','home','Home'],['#/app/donor/campaigns','campaigns','Give'],['#/app/donor/history','history','History'],['#/app/donor/profile','profile','Profile']],
+  member:[['#/app/donor/home','home','Home'],['#/app/member/card','card','My Card'],['#/app/member/status','bell','Status'],['#/app/donor/profile','profile','Profile']],
+  volunteer:[['#/app/volunteer/home','home','Home'],['#/app/volunteer/opportunities','opportunities','Events'],['#/app/volunteer/hours','hours','Hours'],['#/app/donor/profile','profile','Profile']],
+  branch:[['#/app/branch/home','home','Home'],['#/app/branch/new','plus','New'],['#/app/branch/events','events','Events'],['#/app/donor/profile','profile','Profile']],
+  trustee:[['#/app/trustee/home','home','Home'],['#/app/trustee/approvals','approvals','Approvals'],['#/app/trustee/reports','reports','Reports'],['#/app/donor/profile','profile','Profile']]
+};
+function appNavFor(){
+  var seg = (location.hash||'').replace(/^#\/app\//,'').split('/')[0];
+  var map = {donor:'donor', member:'member', volunteer:'volunteer', branch:'branch', trustee:'trustee'};
+  return APP_BOTTOM_NAV[map[seg]] || null;
+}
+function appBottomNav(){
+  var items = appNavFor(); if(!items) return '';
+  var current = location.hash||'';
+  return '<nav class="app-bottom-nav no-print">'+items.map(function(i){
+    return '<a class="'+(current===i[0]?'active':'')+'" href="'+i[0]+'">'+appIcon(i[1])+'<span>'+i[2]+'</span></a>';
+  }).join('')+'</nav>';
+}
+function appShell(inner){
+  var now = new Date(); var hh=now.getHours()%12||12, mm=String(now.getMinutes()).padStart(2,'0');
+  return '<div class="app-frame-wrap"><div class="app-device">' +
+    '<div class="app-statusbar no-print"><span>'+hh+':'+mm+'</span><span>🪔 SevaSetu <span class="demo-tag" style="margin-left:4px">Demo App</span></span><span>🔋 100%</span></div>' +
+    (APP_TITLE ? ('<div class="app-topbar no-print">'+(APP_BACK?('<a class="back" href="'+APP_BACK+'">‹</a>'):'')+'<div><h1>'+APP_TITLE+'</h1>'+(APP_SUB?'<div class="sub">'+APP_SUB+'</div>':'')+'</div></div>') : '') +
+    '<div class="app-body">'+inner+'</div>' +
+    appBottomNav() +
+  '</div></div>' +
+  '<div class="no-print" style="position:fixed;left:14px;bottom:14px;z-index:20"><a class="btn btn-ghost btn-sm" style="background:var(--surface)" href="#/">← Exit app preview to website</a></div>';
+}
+function appHeader(title,sub,back){ APP_TITLE=esc(title); APP_SUB=sub?esc(sub):''; APP_BACK=back||null; }
+
+/* ============ ACTIONS ============ */
+window.addEventListener('submit', function(e){
+  var f = e.target;
+  if(f && f.dataset && f.dataset.submit){
+    e.preventDefault();
+    var fd = new FormData(f); var data={}; fd.forEach(function(v,k){data[k]=v;});
+    ACTIONS[f.dataset.submit](data, f);
+  }
+});
+document.addEventListener('click', function(e){
+  var el = e.target.closest('[data-action]');
+  if(!el) return;
+  var action = el.dataset.action;
+  if(ACTIONS[action]) { e.preventDefault(); ACTIONS[action](el.dataset, el); }
+});
+var ACTIONS = {
+  chooseAmount:function(d){ STATE.cart = {campaign: d.campaign||'General / Corpus Fund', amount: Number(d.amount)}; go('#/donate/checkout'); },
+  submitDonorInfo:function(data){
+    STATE.cart = Object.assign(STATE.cart||{}, data);
+    go('#/donate/pay');
+  },
+  simulatePay:function(d, el){
+    el.textContent = 'Processing…'; el.disabled = true;
+    setTimeout(function(){
+      var id = uid('d'); var txn = 'TXN-DEMO-'+Math.floor(10000+Math.random()*89999);
+      var receiptNo = 'UC/2526/'+String(1000+DB.donations.length).slice(-4);
+      var rec = {id:id, txn:txn, date:new Date().toISOString().slice(0,10), amount:Number(d.amount||STATE.cart.amount), campaign:d.campaign||STATE.cart.campaign, mode:'UPI (Demo)', status:'received', form10bd:false, receiptNo:receiptNo, donorName:STATE.cart.name||'Demo Donor', donorPan:STATE.cart.pan||'', donorEmail:STATE.cart.email||'', anon: !!STATE.cart.anon, dedication: STATE.cart.dedication||''};
+      DB.donations.unshift(rec); saveDB();
+      go('#/donate/success/'+id);
+    }, 700);
+  },
+  approveProposal:function(d){ var ev = DB.events.find(function(x){return x.id===d.id;}); if(ev){ ev.status='approved'; saveDB(); } render(); },
+  rejectProposal:function(d){ var ev = DB.events.find(function(x){return x.id===d.id;}); if(ev){ ev.status='rejected'; ev.rejectReason='Budget requires branch revision (demo reason)'; saveDB(); } render(); },
+  createProposal:function(data){
+    var id = uid('e');
+    DB.events.push({id:id,title:data.title,date:data.date,branch:data.branch,status:'pending',budget:Number(data.budget||0),volunteers:Number(data.volunteers||0),category:data.category,beneficiary:data.beneficiary,objective:data.objective});
+    saveDB(); go('#/branch/event/'+id);
+  },
+  submitEvidence:function(data,f){ var id=f.closest('form').dataset.eventId; var ev=DB.events.find(function(x){return x.id===id;}); if(ev){ ev.evidence = {caption:data.caption, geo:data.geo||'22.8388° N, 78.7378° E (demo GPS)', ts:new Date().toLocaleString('en-IN')}; saveDB(); } render(); },
+  submitExpense:function(data,f){ var id=f.closest('form').dataset.eventId; var ev=DB.events.find(function(x){return x.id===id;}); if(ev){ ev.expense = {spent:Number(data.spent||0), notes:data.notes, bills:data.bills||'1 bill attached (demo)'}; ev.closure='submitted'; saveDB(); } render(); },
+  approveClosure:function(d){ var ev=DB.events.find(function(x){return x.id===d.id;}); if(ev){ ev.closure='approved'; ev.publicStory = d.publish==='1'; saveDB(); } render(); },
+  sendOtp:function(data){ STATE.pendingPhone = data.phone; go('#/login/otp'); },
+  verifyOtp:function(data){ if(data.otp && data.otp.length===6){ STATE.donorAuthed=true; go('#/donor'); } else { STATE.flash='Enter the 6-digit demo OTP shown on screen.'; render(); } },
+  applyMembership:function(data){ DB.membership = {status:'pending', name:data.name, phone:data.phone, branch:data.branch, submittedOn:new Date().toISOString().slice(0,10)}; saveDB(); go('#/member/status'); },
+  approveMembership:function(){ DB.membership.status='approved'; DB.membership.memberId = 'USK-MEM-'+Math.floor(1000+Math.random()*8999); saveDB(); go('#/member/card'); },
+  registerVolunteer:function(data){ DB.volunteerProfile = {name:data.name, phone:data.phone, skills:data.skills, branch:data.branch, hours:0}; saveDB(); go('#/volunteer/shifts'); },
+  joinShift:function(d){ var ev=DB.events.find(function(x){return x.id===d.id;}); DB.volunteerProfile = DB.volunteerProfile||{name:'Demo Volunteer',hours:0}; DB.volunteerProfile.joined = DB.volunteerProfile.joined||[]; if(DB.volunteerProfile.joined.indexOf(d.id)===-1) DB.volunteerProfile.joined.push(d.id); saveDB(); render(); },
+  checkIn:function(){ DB.volunteerProfile = DB.volunteerProfile||{hours:0}; DB.volunteerProfile.hours = (DB.volunteerProfile.hours||0)+3; DB.volunteerProfile.checkedInAt = new Date().toLocaleString('en-IN'); saveDB(); render(); },
+  cancelMandate:function(d){ var don = DB.donations.find(function(x){return x.id===d.id;}); if(don){ don.mandateCancelled=true; saveDB(); } render(); },
+  requestBeneficiary:function(data){ var id='B-'+Math.floor(200+Math.random()*90); DB.beneficiaryCases.unshift({id:id,name:data.name+' (Fictional demo)',category:data.category,branch:data.branch,stage:'Verification',consent: data.consent==='on'}); saveDB(); go('#/beneficiary/review'); },
+  advanceCase:function(d){ var c=DB.beneficiaryCases.find(function(x){return x.id===d.id;}); var order=['Verification','Recommendation','Trustee approval','Support disbursed','Closed']; if(c){ var idx=order.indexOf(c.stage); c.stage = order[Math.min(idx+1,order.length-1)]; saveDB(); } render(); },
+  print:function(){ window.print(); },
+  jumpJourney:function(d){ STATE.presenting=true; STATE.journey=d.key; var j=JOURNEYS.find(function(x){return x.key===d.key;}); if(!j) return;
+    if(j.role){ STATE.role=j.role; } if(j.authDonor){ STATE.donorAuthed=true; } go(j.start); },
+  sendWhatsApp:function(){ STATE.flashOk='Demo only — WhatsApp delivery would use the Trust\'s approved WhatsApp Business API integration.'; render(); },
+  simulateEmail:function(){ STATE.flashOk='Demo only — a copy would be emailed to the donor\'s address on file.'; render(); }
+};
+
+/* ============ VIEWS: PUBLIC SITE ============ */
+function notFound(){ return '<div class="container" style="padding:70px 0;text-align:center"><h2>This demo screen has not been built yet</h2><p class="muted">Go back to the <a href="#/">home page</a>.</p></div>'; }
+
+var CAT_ILLUS = {Education:'education',Healthcare:'healthcare',Livelihood:'livelihood',Nutrition:'nutrition'};
+var TESTIMONIALS = [
+  {q:{en:'"I could see exactly which school my donation helped stock with notebooks — that made me give again."',hi:'"मैंने साफ़ देखा कि मेरा दान किस स्कूल में कॉपियाँ पहुँचाने में काम आया — इसलिए मैंने दोबारा दान किया।"'}, who:'Demo Supporter, Bhopal'},
+  {q:{en:'"The receipt arrived instantly and the volunteer team followed up with photos from the camp."',hi:'"रसीद तुरंत मिली और स्वयंसेवक टीम ने शिविर की तस्वीरें भी भेजीं।"'}, who:'Demo Supporter, Sagar'},
+  {q:{en:'"As a monthly donor, being able to pause or cancel anytime myself made it an easy yes."',hi:'"मासिक दानदाता होने के नाते, कभी भी स्वयं रोकने की सुविधा ने इसे आसान बना दिया।"'}, who:'Demo Supporter, Indore'}
+];
+var FIELD_FEED = [
+  {icon:'📚',t:{en:'42 school kits distributed at Government School, Old RTO Road',hi:'सरकारी स्कूल, ओल्ड आरटीओ रोड में 42 स्कूल किट वितरित'},d:'2 days ago · Sagar branch'},
+  {icon:'🩺',t:{en:'Health check-up camp screened 118 villagers near Chitrakoot',hi:'चित्रकूट के निकट स्वास्थ्य शिविर में 118 ग्रामीणों की जाँच'},d:'6 days ago · Chitrakoot branch'},
+  {icon:'🧵',t:{en:'New tailoring cohort of 15 women began training in Sagar',hi:'सागर में 15 महिलाओं का नया सिलाई प्रशिक्षण बैच प्रारंभ'},d:'9 days ago · Sagar branch'}
+];
+var TRANSPARENCY_ROWS = [
+  {label:{en:'Programme delivery (education, health, nutrition)',hi:'कार्यक्रम क्रियान्वयन (शिक्षा, स्वास्थ्य, पोषण)'}, pct:78},
+  {label:{en:'Branch operations & volunteer support',hi:'शाखा संचालन एवं स्वयंसेवक सहयोग'}, pct:14},
+  {label:{en:'Administration & compliance',hi:'प्रशासन एवं अनुपालन'}, pct:8}
+];
+function home(){
+  var campaigns = DB.campaigns.slice(0,3).map(campaignCard).join('');
+  return '' +
+  '<section class="hero"><div class="container hero-grid">' +
+    '<div>' +
+      '<span class="eyebrow" style="color:var(--gold-300)">'+esc(VERIFIED.legalName)+'</span>' +
+      '<h1><span class="devanagari">'+t('hero_hi_line')+'</span>'+t('hero_title')+'</h1>' +
+      '<p class="lead">'+t('hero_lead')+'</p>' +
+      '<div class="hero-actions">' +
+        '<a class="btn btn-gold" href="#/donate">'+t('cta_donate')+'</a>' +
+        '<a class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.4)" href="#/volunteer-with-us">'+t('cta_volunteer')+'</a>' +
+        '<a class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.4)" href="#/member/apply">'+t('cta_member')+'</a>' +
+      '</div>' +
+      '<div class="hero-badge-row">' +
+        '<span class="hb">'+ILLUS.shield.replace('<svg ','<svg style="width:18px;height:18px" ')+' '+t('hb_verified')+'</span>' +
+        '<span class="hb">'+ILLUS.receipt.replace('<svg ','<svg style="width:18px;height:18px" ')+' '+t('hb_receipt')+'</span>' +
+        '<span class="hb">'+ILLUS.community.replace('<svg ','<svg style="width:18px;height:18px" ')+' '+t('hb_branches')+'</span>' +
+      '</div>' +
+    '</div>' +
+    '<div class="hero-art no-print" aria-hidden="true"><div class="ring"></div><div class="ring2"></div><div class="core">'+ILLUS.community.replace('<svg ','<svg style="width:96px;height:96px" ')+'</div></div>' +
+  '</div></section>' +
+
+  '<section><div class="container"><div class="grid grid-3">' +
+      statTile(inr(658700),t('stat_raised'),'demo') +
+      statTile('4 '+t('stat_branches_n'),'Sagar · Chitrakoot · Amarkantak','verified-derived') +
+      statTile('6 '+t('stat_causes_n'),t('stat_causes_l'),'verified') +
+  '</div></div></section>' +
+  motif() +
+
+  '<section><div class="container">' +
+    '<div class="section-head left" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:10px"><div><span class="eyebrow">'+t('nav_causes')+'</span><h2>'+t('h_causes')+'</h2></div><a href="#/causes" class="btn btn-ghost btn-sm">'+t('view_all')+'</a></div>' +
+    '<div class="grid grid-3">'+VERIFIED.causes.slice(0,6).map(function(c,i){var keys=Object.keys(ILLUS);var k=keys[i%keys.length];
+      return '<div class="card cause-card">'+illus(k)+'<h4 style="margin:6px 0 0">'+esc(c)+'</h4><span class="pill pill-neutral">'+t('from_site')+'</span></div>';}).join('')+
+    '</div>' +
+  '</div></section>' +
+
+  '<section style="background:var(--cream-100)"><div class="container">' +
+    '<div class="section-head left" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:10px"><div><span class="eyebrow">'+t('h_campaigns_eyebrow')+'</span><h2>'+t('h_campaigns')+'</h2></div><a href="#/campaigns" class="btn btn-ghost btn-sm">'+t('view_all')+'</a></div>' +
+    '<div class="grid grid-3">'+campaigns+'</div>' +
+  '</div></section>' +
+
+  '<section><div class="container">' +
+    '<div class="section-head"><span class="eyebrow">'+t('h_impact_eyebrow')+'</span><h2>'+t('h_impact')+'</h2><p class="muted">'+t('h_impact_sub')+'</p></div>' +
+    '<div class="grid grid-3">' +
+      statTile('2,400+','children reached (Demo Data)','demo') +
+      statTile('118','health screenings this quarter (Demo Data)','demo') +
+      statTile('15','women in active livelihood training (Demo Data)','demo') +
+    '</div>' +
+  '</div></section>' +
+
+  '<section style="background:var(--cream-100)"><div class="container grid grid-2" style="align-items:flex-start">' +
+    '<div><span class="eyebrow">'+t('h_feed_eyebrow')+'</span><h2>'+t('h_feed')+'</h2>' +
+    '<div class="card" style="padding:8px 20px">'+FIELD_FEED.map(function(f){return '<div class="feed-item"><span class="dot">'+f.icon+'</span><div><strong style="font-size:.88rem">'+esc(f.t[STATE.lang]||f.t.en)+'</strong><div class="muted" style="font-size:.78rem">'+f.d+' · <span class="demo-tag">Demo</span></div></div></div>';}).join('')+'</div></div>' +
+    '<div><span class="eyebrow">'+t('h_transparency_eyebrow')+'</span><h2>'+t('h_transparency')+'</h2>' +
+    '<div class="card" style="padding:20px">' + TRANSPARENCY_ROWS.map(function(r){return '<div class="transparency-row"><span style="flex:1;font-size:.86rem">'+(r.label[STATE.lang]||r.label.en)+'</span><div class="track" style="flex:1;height:8px;background:var(--cream-200);border-radius:99px;overflow:hidden"><div class="fill" style="width:'+r.pct+'%;height:100%;background:linear-gradient(90deg,var(--gold-500),var(--maroon-700))"></div></div><span class="amt">'+r.pct+'%</span></div>';}).join('') +
+    '<p class="muted" style="font-size:.76rem;margin-top:12px">'+t('demo_alloc_note')+'</p></div></div>' +
+  '</div></section>' +
+
+  '<section><div class="container">' +
+    '<div class="section-head left"><span class="eyebrow">'+t('h_branches_eyebrow')+'</span><h2>'+t('h_branches')+'</h2></div>' +
+    '<div class="map-strip">'+VERIFIED.places.map(function(p){return '<div class="pin"><strong style="font-size:.86rem">'+esc(p.split(',')[0].split('(')[0])+'</strong><div class="muted" style="font-size:.78rem;margin-top:4px">'+esc(p)+'</div></div>';}).join('')+'</div>' +
+    '<p class="muted" style="margin-top:10px;font-size:.8rem"><a href="#/branches">'+t('view_branch_details')+' →</a></p>' +
+  '</div></section>' +
+
+  '<section style="background:var(--cream-100)"><div class="container">' +
+    '<div class="section-head"><span class="eyebrow">'+t('h_testimonial_eyebrow')+'</span><h2>'+t('h_testimonial')+'</h2></div>' +
+    '<div class="grid grid-3">'+TESTIMONIALS.map(function(ts){return '<div class="card testimonial"><span class="quote-mark">&ldquo;</span><p style="font-size:.92rem">'+(ts.q[STATE.lang]||ts.q.en)+'</p><div class="who"><span class="avatar"></span><div><strong style="font-size:.82rem">'+esc(ts.who)+'</strong><div class="demo-tag" style="margin-top:2px">Demo Story</div></div></div></div>';}).join('')+'</div>' +
+  '</div></section>' +
+
+  '<section><div class="container grid grid-2">' +
+    '<div class="card" style="padding:22px"><h4>'+t('h_reports')+' <span class="demo-tag">Pending Trust upload</span></h4><p class="muted">'+t('h_reports_sub')+'</p><a class="btn btn-ghost btn-sm" href="#/reports">'+t('view_all')+'</a></div>' +
+    '<div class="card" style="padding:22px"><h4>'+t('h_csr')+'</h4><p class="muted">'+t('h_csr_sub')+'</p><a class="btn btn-ghost btn-sm" href="#/csr">'+t('h_csr_cta')+'</a></div>' +
+  '</div></section>' +
+
+  '<section style="padding:0"><div class="container" style="padding:0">' +
+    '<div class="card appnav-cta" style="background:linear-gradient(150deg,var(--maroon-900),var(--maroon-700));color:#fff;border:none">' +
+      '<div><span class="eyebrow" style="color:var(--gold-300)">'+t('h_app_eyebrow')+'</span><h2 style="color:#fff">'+t('h_app_title')+'</h2><p style="color:rgba(255,255,255,.85);max-width:52ch">'+t('h_app_sub')+'</p></div>' +
+      '<a class="btn btn-gold" href="#/app/onboarding/splash">'+t('h_app_cta')+'</a>' +
+    '</div>' +
+  '</div></section>' +
+
+  '<section><div class="container">' +
+    '<div class="phone-grid">' +
+      phoneMock('donor-home','💳','Donor Dashboard') + phoneMock('donate-success','✅','Donation Success') + phoneMock('member-card','🪪','Digital Member Card') +
+      phoneMock('volunteer-event','🙋','Volunteer Event') + phoneMock('branch-evidence','📸','Branch Reporting') + phoneMock('trustee-approvals','✔️','Trustee Approvals') +
+    '</div>' +
+  '</div></section>' +
+
+  '<section class="band-cream"><div class="container">' +
+    '<div class="card" style="padding:26px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;justify-content:space-between">' +
+      '<div><h3 style="margin:0">'+t('h_volunteer_callout')+'</h3><p class="muted" style="margin:6px 0 0">'+t('h_volunteer_callout_sub')+'</p></div>' +
+      '<a class="btn btn-primary" href="#/volunteer-with-us">'+t('cta_volunteer')+'</a>' +
+    '</div>' +
+  '</div></section>' +
+
+  '<section><div class="container"><div class="card" style="padding:24px">' +
+    '<h4 style="margin-top:0">'+t('h_subscribe')+'</h4><p class="muted">'+t('h_subscribe_sub')+'</p>' +
+    '<form class="subscribe-box" onsubmit="alert(\'Demo only — no message actually sent.\');return false"><input type="tel" placeholder="'+t('h_subscribe_ph')+'" required><button class="btn btn-primary" type="submit">'+t('h_subscribe_cta')+'</button></form>' +
+  '</div></div></section>' +
+
+  '<section><div class="container"><div class="card" style="padding:24px;display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap;justify-content:space-between">' +
+    '<div style="max-width:56ch"><h3>'+t('h_seeall')+'</h3><p class="muted">'+t('h_seeall_sub')+'</p></div>' +
+    '<div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-primary" href="#/present">🎤 '+t('h_seeall_cta')+'</a><a class="btn btn-ghost" href="#/app/onboarding/splash">📱 '+t('h_app_cta')+'</a></div>' +
+  '</div></div></section>';
+}
+function phoneMock(key,emoji,label){
+  return '<div class="phone-mock no-print" onclick="location.hash=\'#/app/preview/'+key+'\'">' +
+    '<div class="screen"><div class="notch"></div><div style="flex:1;display:flex;align-items:center;justify-content:center;font-size:2.2rem;background:linear-gradient(160deg,var(--cream-100),var(--cream-50))">'+emoji+'</div></div>' +
+    '<div class="cap">'+label+'</div></div>';
+}
+function statTile(num,label,kind){
+  var tag = kind==='demo' ? '<span class="demo-tag">Demo</span>' : kind==='verified' ? '<span class="pill pill-green">Verified</span>' : '<span class="pill pill-neutral">From site</span>';
+  return '<div class="card stat"><div class="num">'+num+'</div><div class="label">'+label+' '+tag+'</div></div>';
+}
+function campaignCard(c){
+  var pct = Math.min(100, Math.round(c.raised/c.target*100));
+  var title = STATE.lang==='hi'?c.title_hi:c.title_en, desc = STATE.lang==='hi'?c.desc_hi:c.desc_en;
+  return '<div class="card campaign-card-v2">' +
+    '<div class="cc-media" style="background:linear-gradient(150deg,var(--cream-200),var(--cream-100))">'+illus(CAT_ILLUS[c.cat]||'community','lg')+'</div>' +
+    '<div class="cc-body">' +
+    '<span class="eyebrow">'+esc(c.cat)+'</span>' +
+    '<h4 style="margin:0">'+esc(title)+'</h4><p class="muted" style="font-size:.85rem;flex:1">'+esc(desc)+'</p>' +
+    '<div class="bar-row"><div class="track"><div class="fill" style="width:'+pct+'%"></div></div><strong>'+pct+'%</strong></div>' +
+    '<div style="font-size:.8rem" class="muted">'+inr(c.raised)+' '+t('raised')+' '+inr(c.target)+'</div>' +
+    '<a class="btn btn-primary btn-sm" href="#/campaign/'+c.id+'">'+t('view_campaign')+'</a>' +
+    '</div></div>';
+}
+route('/', home);
+route('/campaigns', function(){
+  return '<div class="container" style="padding:40px 0"><span class="eyebrow">'+t('nav_causes')+'</span><h1>Active Campaigns <span class="demo-tag">Demo Data</span></h1><div class="grid grid-3">'+DB.campaigns.map(campaignCard).join('')+'</div></div>';
+});
+route('/campaign/:id', function(p){
+  var c = DB.campaigns.find(function(x){return x.id===p.id;}); if(!c) return notFound();
+  var pct = Math.min(100, Math.round(c.raised/c.target*100));
+  var title = STATE.lang==='hi'?c.title_hi:c.title_en, desc = STATE.lang==='hi'?c.desc_hi:c.desc_en;
+  return '<div class="container" style="padding:40px 0;max-width:820px">' +
+    '<span class="eyebrow">'+esc(c.cat)+' · <span class="demo-tag">Demo Data</span></span><h1>'+esc(title)+'</h1>' +
+    '<p style="font-size:1.05rem">'+esc(desc)+'</p>' +
+    '<div class="card" style="padding:20px;margin:20px 0">' +
+      '<div class="bar-row"><div class="track"><div class="fill" style="width:'+pct+'%"></div></div><strong>'+pct+'%</strong></div>' +
+      '<p class="muted">'+inr(c.raised)+' raised of '+inr(c.target)+' goal — <em>demo figures, not real fundraising totals</em>.</p>' +
+      '<a class="btn btn-primary" href="#/donate?campaign='+c.id+'" data-action="chooseAmount" data-campaign="'+esc(title)+'" data-amount="1000">Donate to this campaign</a>' +
+    '</div>' +
+    '<h3>Updates <span class="demo-tag">Demo</span></h3><p class="muted">Field team will post geo-tagged photo updates here once the campaign goes live — shown to trustees for approval before public posting (see Branch &amp; Event Management).</p>' +
+  '</div>';
+});
+route('/about', function(){
+  return simplePage('About the Trust',
+    '<p><strong>'+esc(VERIFIED.legalName)+'</strong>, registered '+esc(VERIFIED.regDate)+' (Reg. No. '+esc(VERIFIED.regNo)+', as published on the Trust\'s website), works across education, healthcare, women\'s livelihood, nutrition and elder care in and around Sagar, Chitrakoot and Amarkantak, Madhya Pradesh.</p>' +
+    '<div class="watermark-band"><span>ℹ</span><span>Vision, mission and history text on this page is a demo placeholder — final wording will be drafted with the Trust and reviewed by trustees before launch.</span></div>' +
+    '<h3 style="margin-top:24px">Governing Body <span class="demo-tag">Demo Placeholder</span></h3>' +
+    '<div class="grid grid-3">'+['Managing Trustee','Trustee — Finance','Trustee — Programmes'].map(function(r){return '<div class="card" style="padding:16px;text-align:center"><div style="width:52px;height:52px;border-radius:50%;background:var(--cream-200);margin:0 auto 10px"></div><strong>Name to be confirmed</strong><div class="muted" style="font-size:.8rem">'+r+'</div></div>';}).join('')+'</div>');
+});
+route('/csr', function(){
+  return simplePage('CSR Partnerships', '<p>Corporate partners can co-fund a branch programme, sponsor a campaign target, or support the Trust\'s Section 8/CSR-eligible activities. A dedicated CSR partner dashboard (utilisation reports, geo-tagged proof, impact certificates) can be scoped once the Trust confirms current CSR-eligible project categories.</p><a class="btn btn-primary" href="#/contact">Discuss a CSR partnership</a>');
+});
+route('/branches', function(){
+  var rows = VERIFIED.places.map(function(p){return '<tr><td>'+esc(p)+'</td><td>Madhya Pradesh</td><td><span class="pill pill-neutral">From website</span></td></tr>';}).join('');
+  return simplePage('Branches & Locations', '<p>Locations below are drawn from activity/venue references on the Trust\'s public website — the Trust should confirm the current formal branch hierarchy (state → district → city → branch) and office bearers for each.</p>' +
+    '<div class="table-wrap card"><table><thead><tr><th>Location referenced</th><th>State</th><th>Source</th></tr></thead><tbody>'+rows+'</tbody></table></div>' +
+    '<div class="card" style="margin-top:18px;padding:18px"><h4>Branch map <span class="demo-tag">Demo placeholder</span></h4><p class="muted">An interactive map (branch pins, office bearer, contact) will render here once branch geo-coordinates are confirmed.</p></div>');
+});
+route('/reports', function(){
+  return simplePage('Annual Reports', '<div class="watermark-band"><span>ℹ</span><span>No annual reports were found published on the Trust\'s current website. This page shows the intended layout only — the Trust to supply PDFs (or approve auto-generation from platform data) for each financial year.</span></div>' +
+    '<div class="grid grid-3" style="margin-top:18px">'+['2024-25','2023-24','2022-23'].map(function(y){return '<div class="card" style="padding:16px"><strong>FY '+y+'</strong><p class="muted" style="font-size:.82rem">Not yet available</p><button class="btn btn-ghost btn-sm" disabled>Download (pending)</button></div>';}).join('')+'</div>');
+});
+route('/registrations', function(){
+  return simplePage('Registrations & Certificates', '<div class="grid grid-2">' +
+    '<div class="card" style="padding:20px"><h4>Trust Registration <span class="pill pill-green">Verified — public site</span></h4>' +
+    '<dl class="receipt-like"><p><strong>Legal name:</strong> '+esc(VERIFIED.legalName)+'</p><p><strong>Registration No.:</strong> '+esc(VERIFIED.regNo)+'</p><p><strong>Date:</strong> '+esc(VERIFIED.regDate)+'</p><p><strong>Registered office:</strong> '+esc(VERIFIED.office)+'</p></dl>' +
+    '<p class="muted" style="font-size:.78rem">Source: '+esc(VERIFIED.source)+'. Recommend the Trust upload a scanned certified copy for donor trust-building.</p></div>' +
+    '<div class="card" style="padding:20px"><h4>12A / 80G / FCRA <span class="pill pill-gold">Needs document verification</span></h4>' +
+    '<p>The website states the Trust is registered under Sections 12A &amp; 80G of the Income Tax Act, 1961, but does not publish approval numbers, validity dates, PAN, or FCRA status.</p>' +
+    '<p class="muted" style="font-size:.8rem">'+esc(UNVERIFIED_NOTE)+'</p></div></div>');
+});
+route('/impact', function(){
+  var stories = [
+    {t:'A tailoring circle in Sagar',d:'Twelve women completed a stitching cohort and two started home-based micro-enterprises. (Demo Data — illustrative only)'},
+    {t:'Health camp reaches a Chitrakoot village',d:'A single-day camp offered check-ups and eye screening to villagers. (Demo Data — illustrative only)'}
+  ];
+  return simplePage('Impact Stories', '<div class="watermark-band"><span>ℹ</span><span>Every story below is fictional placeholder copy showing the intended format. Real stories are published only after trustee approval — see Branch &amp; Event Management.</span></div>' +
+    '<div class="grid grid-2" style="margin-top:18px">'+stories.map(function(s){return '<div class="card" style="padding:18px"><span class="demo-tag">Demo Story</span><h4>'+s.t+'</h4><p class="muted">'+s.d+'</p></div>';}).join('')+'</div>');
+});
+route('/causes', function(){
+  return simplePage('Causes We Work On', '<div class="grid grid-3">'+VERIFIED.causes.map(function(c,i){var icons=['📖','🏥','🧵','🍛','🤝','🏡'];return '<div class="card" style="padding:18px"><div style="font-size:1.5rem">'+icons[i%icons.length]+'</div><h4>'+esc(c)+'</h4><span class="pill pill-neutral">From Trust website</span></div>';}).join('')+'</div>');
+});
+route('/events', function(){
+  var rows = DB.events.map(function(e){ return '<div class="card" style="padding:16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">' +
+    '<div><strong>'+esc(e.title)+'</strong><div class="muted" style="font-size:.82rem">'+fmtDate(e.date)+' · '+esc(e.branch)+' · '+esc(e.category)+'</div></div>' +
+    '<div style="display:flex;gap:8px;align-items:center">'+statusPill(e.status)+'<a class="btn btn-ghost btn-sm" href="#/events/'+e.id+'">Details</a></div></div>'; }).join('');
+  return simplePage('Events <span class="demo-tag">Demo Data</span>', rows);
+});
+route('/events/:id', function(p){
+  var e = DB.events.find(function(x){return x.id===p.id;}); if(!e) return notFound();
+  return simplePage(esc(e.title), '<p>'+fmtDate(e.date)+' · '+esc(e.branch)+' branch · '+esc(e.category)+' '+statusPill(e.status)+'</p>' +
+    '<p class="muted">'+(e.objective||'Objective to be confirmed by branch team.')+'</p>' +
+    '<div class="card" style="padding:16px;margin:16px 0"><strong>Volunteers needed:</strong> '+(e.volunteers||0)+' &nbsp; <strong>Budget:</strong> '+inr(e.budget||0)+'</div>' +
+    '<a class="btn btn-primary" href="#/volunteer/shifts" data-action="joinShift" data-id="'+e.id+'" onclick="setRole(\'volunteer\')">Join this event as a volunteer</a>');
+});
+function simplePage(title, body){
+  return '<div class="container" style="padding:40px 0;max-width:860px"><h1>'+title+'</h1>'+body+'</div>';
+}
+route('/volunteer-with-us', function(){
+  return simplePage('Volunteer With Us', '<p>Volunteers support health camps, school-kit distribution, nutrition drives and event logistics across our branches. Register once, then pick shifts from any branch\'s upcoming events.</p>' +
+    '<a class="btn btn-primary" href="#/volunteer/register" onclick="setRole(\'volunteer\')">Register as a volunteer</a>');
+});
+route('/membership', function(){
+  return simplePage('Become a Member', '<p>Members receive a digital ID card, priority updates from their branch, and can stand for branch office-bearer roles per the Trust\'s by-laws (to be confirmed).</p>' +
+    '<a class="btn btn-primary" href="#/member/apply">Apply for membership</a>');
+});
+route('/contact', function(){
+  return simplePage('Contact', '<div class="grid grid-2"><div class="card" style="padding:18px"><h4>Registered Office <span class="pill pill-green">Verified</span></h4><p>'+esc(VERIFIED.office)+'</p><p>'+VERIFIED.phones.map(esc).join('<br>')+'</p><p>'+VERIFIED.emails.map(esc).join('<br>')+'</p></div>' +
+    '<div class="card" style="padding:18px"><h4>Send a message <span class="demo-tag">Demo form</span></h4><form data-submit="print" onsubmit="return false"><div class="field"><label>Name</label><input placeholder="Your name"></div><div class="field"><label>Message</label><textarea rows="3" placeholder="How can we help?"></textarea></div><button class="btn btn-primary" type="button" onclick="alert(\'Demo only — message not actually sent.\')">Send (demo)</button></form></div></div>');
+});
+route('/privacy', function(){ return simplePage('Privacy Policy <span class="demo-tag">Draft</span>', '<p>Draft placeholder covering what donor/member/beneficiary data is collected, why, retention, and rights — to be finalised with the Trust\'s advisors before public launch. No production personal data is collected in this prototype.</p>'); });
+route('/refund-policy', function(){ return simplePage('Refund & Cancellation Policy <span class="demo-tag">Draft</span>', '<p>Draft placeholder describing how failed/duplicate online donations are refunded, and how a recurring mandate can be cancelled by the donor at any time from the Donor Portal. Final wording depends on the Trust\'s chosen payment gateway terms.</p>'); });
+route('/terms', function(){ return simplePage('Terms & Donor Disclosures <span class="demo-tag">Draft</span>', '<p>Draft placeholder for platform terms of use and standard donor disclosures (tax-deduction eligibility depends on donation category and applicable law; receipts vs. Form 10BE distinction; no goods/services provided in exchange for a donation).</p>'); });
+
+/* ============ VIEWS: DONATION + RECEIPT CENTRE ============ */
+route('/donate', function(){
+  var opts = DB.campaigns.map(function(c){return '<option value="'+esc(c.id)+'">'+esc(STATE.lang==='hi'?c.title_hi:c.title_en)+'</option>';}).join('');
+  var amts=[500,1100,2100,5000];
+  return '<div class="container" style="padding:40px 0;max-width:640px"><span class="eyebrow">Step 1 of 3</span><h1>'+t('donate')+' <span class="demo-tag">Simulated payment — no real charge</span></h1>' +
+  '<form data-submit="chooseAmount" class="card" style="padding:22px">' +
+    '<div class="field"><label>Purpose</label><select name="campaign">'+'<option value="General / Corpus Fund">General / Corpus Fund</option>'+opts+'</select></div>' +
+    '<div class="field"><label>Amount (₹)</label><div style="display:flex;gap:8px;flex-wrap:wrap">'+amts.map(function(a){return '<button type="button" class="btn btn-ghost btn-sm" onclick="this.form.amount.value=\''+a+'\'">'+inr(a)+'</button>';}).join('')+'</div><input name="amount" required type="number" min="10" placeholder="Enter amount" style="margin-top:8px"></div>' +
+    '<div class="field"><label><input type="checkbox" name="recurring" style="width:auto"> Make this a monthly recurring donation</label></div>' +
+    '<div class="field"><label><input type="checkbox" name="anon" style="width:auto"> Display my donation as Anonymous publicly</label></div>' +
+    '<div class="field"><label>Dedicate this donation (optional)</label><select name="dedication"><option value="">None</option><option>Birthday Seva</option><option>In Memory Of</option></select></div>' +
+    '<button class="btn btn-primary" type="submit" style="width:100%;justify-content:center">Continue</button>' +
+  '</form></div>';
+});
+route('/donate/checkout', function(){
+  if(!STATE.cart) return notFound();
+  return '<div class="container" style="padding:40px 0;max-width:640px"><span class="eyebrow">Step 2 of 3</span><h1>Your Details <span class="demo-tag">Demo donor information</span></h1>' +
+  '<form data-submit="submitDonorInfo" class="card" style="padding:22px">' +
+    '<div class="field"><label>Full name</label><input name="name" required placeholder="e.g. Demo Donor" value="Demo Donor"></div>' +
+    '<div class="grid grid-2"><div class="field"><label>Mobile</label><input name="phone" required placeholder="98xxxxxx10"></div><div class="field"><label>Email</label><input name="email" type="email" placeholder="you@example.com"></div></div>' +
+    '<div class="field"><label>PAN (for 80G eligibility) <span class="hint">optional at this stage</span></label><input name="pan" placeholder="ABCDE1234F"></div>' +
+    '<div class="field"><label>Address</label><input name="address" placeholder="For receipt record"></div>' +
+    '<input type="hidden" name="campaign" value="'+esc(STATE.cart.campaign)+'"><input type="hidden" name="amount" value="'+STATE.cart.amount+'">' +
+    '<div class="watermark-band" style="margin-bottom:14px"><span>ℹ</span><span>This is a demo form. Do not enter real PAN, address or contact details.</span></div>' +
+    '<button class="btn btn-primary" type="submit" style="width:100%;justify-content:center">Continue to payment</button>' +
+  '</form></div>';
+});
+route('/donate/pay', function(){
+  if(!STATE.cart) return notFound();
+  return '<div class="container" style="padding:40px 0;max-width:520px;text-align:center"><span class="eyebrow">Step 3 of 3</span><h1>Simulated Payment</h1>' +
+  '<div class="card" style="padding:26px"><p class="muted">Amount</p><h2>'+inr(STATE.cart.amount)+'</h2><p class="muted">'+esc(STATE.cart.campaign)+'</p>' +
+  '<div class="alert alert-ok" style="margin:16px 0;text-align:left"><span>ⓘ</span><span>No real payment gateway is connected. Clicking below simulates a successful UPI payment for demo purposes only.</span></div>' +
+  '<button class="btn btn-primary" style="width:100%;justify-content:center" data-action="simulatePay" data-amount="'+STATE.cart.amount+'" data-campaign="'+esc(STATE.cart.campaign)+'">Pay '+inr(STATE.cart.amount)+' (Demo UPI)</button></div></div>';
+});
+route('/donate/success/:id', function(p){
+  var d = DB.donations.find(function(x){return x.id===p.id;}); if(!d) return notFound();
+  return '<div class="container" style="padding:40px 0;max-width:640px;text-align:center">' +
+    '<div style="font-size:2.6rem">🙏</div><h1>Thank you — donation successful</h1><p class="muted">Transaction '+esc(d.txn)+' · Receipt '+esc(d.receiptNo)+' · '+inr(d.amount)+'</p>' +
+    receiptCard(d) +
+    '<div style="display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap" class="no-print">' +
+      '<button class="btn btn-primary" data-action="print">Download Receipt (PDF)</button>' +
+      '<button class="btn btn-ghost" data-action="sendWhatsApp">💬 Send on WhatsApp</button>' +
+      '<button class="btn btn-ghost" data-action="simulateEmail">✉️ Email confirmation</button>' +
+      '<a class="btn btn-ghost" href="#/verify/'+d.id+'">Receipt verification</a>' +
+      '<a class="btn btn-ghost" href="#/impact">📈 View Impact Timeline</a>' +
+      '<a class="btn btn-ghost" href="#/donor" onclick="setRole(\'donor\');STATE.donorAuthed=true;">Go to My Donations</a>' +
+    '</div>' +
+    (STATE.flashOk? '<div class="alert alert-ok no-print" style="margin-top:14px;text-align:left"><span>✓</span><span>'+esc(STATE.flashOk)+'</span></div>' : '') +
+    '</div>';
+});
+function receiptCard(d){
+  return '<div class="receipt">' +
+    '<div class="rhead"><div style="text-align:left"><strong style="font-family:var(--serif);font-size:1.1rem">'+esc(VERIFIED.legalName)+'</strong><div class="muted" style="font-size:.78rem">'+esc(VERIFIED.office)+'</div><div class="muted" style="font-size:.78rem">Reg. No. '+esc(VERIFIED.regNo)+'</div></div>' +
+    '<div class="seal">OFFICIAL<br>RECEIPT<br>SEAL</div></div>' +
+    '<span class="demo-tag">Demo Data — sample receipt</span>' +
+    '<dl>' +
+      '<div><dt>Receipt No.</dt><dd>'+esc(d.receiptNo)+'</dd></div>' +
+      '<div><dt>Date</dt><dd>'+fmtDate(d.date)+'</dd></div>' +
+      '<div><dt>Donor</dt><dd>'+esc(d.anon? 'Anonymous (public) / '+ (d.donorName||'Demo Donor') : (d.donorName||'Demo Donor'))+'</dd></div>' +
+      '<div><dt>PAN</dt><dd>'+esc(d.donorPan||'Not provided')+'</dd></div>' +
+      '<div><dt>Amount</dt><dd>'+inr(d.amount)+'</dd></div>' +
+      '<div><dt>Payment mode</dt><dd>'+esc(d.mode)+'</dd></div>' +
+      '<div><dt>Transaction ref.</dt><dd>'+esc(d.txn)+'</dd></div>' +
+      '<div><dt>Purpose</dt><dd>'+esc(d.campaign)+'</dd></div>' +
+    '</dl>' +
+    '<p style="font-size:.82rem"><strong>Amount in words:</strong> '+INR_WORDS(d.amount)+'</p>' +
+    '<div class="alert alert-ok" style="text-align:left"><span>ⓘ</span><span>Instant donation receipt available now. Form 10BE will be issued according to applicable Income Tax reporting requirements — see status below. 80G approval number is shown only after the Trust\'s document verification is complete.</span></div>' +
+    '<div style="margin-top:12px"><strong style="font-size:.8rem">Form 10BD / 10BE status:</strong> '+statusPill(d.form10bd?'filed':'eligible')+'</div>' +
+    '<p class="verify-code" style="margin-top:14px">Verification code: UC-VERIFY-'+esc(d.id).toUpperCase()+'<br><a href="#/verify/'+esc(d.id)+'">Open verification link →</a></p>' +
+  '</div>';
+}
+route('/verify/:id', function(p){
+  var d = DB.donations.find(function(x){return x.id===p.id;});
+  if(!d) return simplePage('Verification', '<div class="alert alert-warn"><span>⚠</span><span>No donation found for this code in this demo dataset.</span></div>');
+  return '<div class="container" style="padding:40px 0;max-width:520px;text-align:center">' +
+    '<div class="pill pill-green" style="font-size:.9rem;padding:8px 16px">✓ Receipt verified (demo)</div>' +
+    '<h1 style="margin-top:14px">Receipt UC-VERIFY-'+esc(d.id).toUpperCase()+'</h1>' +
+    '<p class="muted">This screen simulates the public verification page a QR code or link would open — confirming a receipt number, amount and date genuinely match Trust records, without exposing the donor\'s private details.</p>' +
+    '<div class="card" style="padding:18px;text-align:left"><dl><div><dt class="muted" style="font-size:.7rem;text-transform:uppercase">Receipt No.</dt><dd style="font-weight:700">'+esc(d.receiptNo)+'</dd></div>' +
+    '<div style="margin-top:10px"><dt class="muted" style="font-size:.7rem;text-transform:uppercase">Amount</dt><dd style="font-weight:700">'+inr(d.amount)+'</dd></div>' +
+    '<div style="margin-top:10px"><dt class="muted" style="font-size:.7rem;text-transform:uppercase">Date</dt><dd style="font-weight:700">'+fmtDate(d.date)+'</dd></div>' +
+    '<div style="margin-top:10px"><dt class="muted" style="font-size:.7rem;text-transform:uppercase">Issuing Trust</dt><dd style="font-weight:700">'+esc(VERIFIED.legalName)+'</dd></div></dl></div>' +
+    '<p class="muted" style="font-size:.78rem;margin-top:14px">In production, this page would be generated server-side from the Trust\'s real receipt ledger and would not depend on browser storage.</p>' +
+  '</div>';
+});
+
+/* ============ VIEWS: DONOR PORTAL ============ */
+route('/login', function(){
+  return '<div class="container" style="padding:60px 0;max-width:420px"><h1>Donor Login <span class="demo-tag">Demo OTP</span></h1>' +
+  '<form data-submit="sendOtp" class="card" style="padding:22px"><div class="field"><label>Mobile number</label><input name="phone" required placeholder="98xxxxxx10"></div>' +
+  '<button class="btn btn-primary" style="width:100%;justify-content:center" type="submit">Send OTP</button></form></div>';
+});
+route('/login/otp', function(){
+  return '<div class="container" style="padding:60px 0;max-width:420px"><h1>Enter OTP</h1>' +
+  (STATE.flash?('<div class="alert alert-warn" style="margin-bottom:14px"><span>⚠</span><span>'+esc(STATE.flash)+'</span></div>'):'') +
+  '<div class="watermark-band" style="margin-bottom:16px"><span>ℹ</span><span>Demo OTP: <strong>123456</strong> — any 6 digits will work in this prototype.</span></div>' +
+  '<form data-submit="verifyOtp" class="card" style="padding:22px"><div class="field"><label>6-digit code sent to '+esc(STATE.pendingPhone||'your phone')+'</label><input name="otp" maxlength="6" required placeholder="123456"></div>' +
+  '<button class="btn btn-primary" style="width:100%;justify-content:center" type="submit">Verify &amp; continue</button></form></div>';
+});
+function donorNav(active){
+  var items=[['#/donor','Overview'],['#/donor/preferences','Preferences & PAN']];
+  return '<nav>'+items.map(function(i){return '<a class="'+(active===i[0]?'active':'')+'" href="'+i[0]+'">'+i[1]+'</a>';}).join('')+'</nav>';
+}
+route('/donor', function(){
+  if(!STATE.donorAuthed) return notFound();
+  var rows = DB.donations.map(function(d){ return '<tr><td>'+fmtDate(d.date)+'</td><td>'+esc(d.campaign)+'</td><td>'+inr(d.amount)+'</td><td>'+statusPill(d.form10bd?'filed':'eligible')+'</td>' +
+    '<td><a href="#/donor/receipt/'+d.id+'" class="btn btn-ghost btn-sm">Receipt</a>'+(d.mandateCancelled?' <span class="pill pill-neutral">Mandate cancelled</span>':'')+'</td></tr>'; }).join('');
+  return '<div class="container" style="padding:36px 0"><div class="side-portal"><div>'+donorNav('#/donor')+'</div><div>' +
+    '<h1>My Donations <span class="demo-tag">Demo Donor</span></h1>' +
+    '<div class="kpi-grid" style="margin-bottom:22px">' +
+      '<div class="card kpi"><div class="n">'+inr(DB.donations.reduce(function(s,d){return s+d.amount;},0))+'</div><div class="l">Total given</div></div>' +
+      '<div class="card kpi"><div class="n">'+DB.donations.length+'</div><div class="l">Donations</div></div>' +
+      '<div class="card kpi"><div class="n">'+DB.donations.filter(function(d){return d.form10bd;}).length+'</div><div class="l">10BD filed</div></div>' +
+      '<div class="card kpi"><div class="n">0</div><div class="l">Form 10BE available</div></div>' +
+    '</div>' +
+    '<div class="table-wrap card"><table><thead><tr><th>Date</th><th>Purpose</th><th>Amount</th><th>Form 10BD/10BE</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div>' +
+    '<div style="margin-top:20px" class="card" style="padding:16px"><h4>Recurring mandate</h4><p class="muted">Demo donation d1001 can be cancelled below (simulated — no real bank mandate exists).</p>' +
+    '<button class="btn btn-ghost btn-sm" data-action="cancelMandate" data-id="d1001">Cancel recurring mandate (demo)</button></div>' +
+    '<div style="margin-top:14px"><a class="btn btn-ghost btn-sm" href="#/donate">+ Make another donation</a> <a class="btn btn-ghost btn-sm" href="#/donor/preferences">Request PAN / address correction</a></div>' +
+  '</div></div></div>';
+});
+route('/donor/receipt/:id', function(p){
+  var d = DB.donations.find(function(x){return x.id===p.id;}); if(!d) return notFound();
+  return '<div class="container" style="padding:36px 0">' +
+    '<a href="#/donor" class="btn btn-ghost btn-sm no-print">← Back to My Donations</a>' +
+    '<div style="margin-top:16px">'+receiptCard(d)+'</div>' +
+    '<div style="text-align:center;margin-top:16px" class="no-print"><button class="btn btn-primary" data-action="print">Download / Print (PDF)</button></div>' +
+    formTenBEStatus(d) +
+  '</div>';
+});
+function formTenBEStatus(d){
+  var stages = ['Donation received','Donor details complete','Eligible for statutory reporting','Included in Form 10BD batch','Form 10BD filed','Form 10BE generated','Form 10BE available for download'];
+  var doneUpto = d.form10bd ? 4 : 1;
+  return '<div class="container" style="max-width:640px;padding:0;margin-top:26px"><h4>Form 10BD / 10BE status <span class="demo-tag">Demo timeline</span></h4>' +
+    '<div class="timeline">'+stages.map(function(s,i){return '<div class="step '+(i<=doneUpto?'done':'')+'"><strong>'+s+'</strong>'+(i===doneUpto?' <span class="pill pill-gold">current</span>':'')+'</div>';}).join('')+'</div>' +
+    '<div class="alert alert-ok"><span>ⓘ</span><span>An ordinary payment receipt is <strong>not</strong> the statutory Form 10BE. Form 10BE can only be generated by the Trust after it electronically files Form 10BD with the Income Tax Department (2025-26 due date: 31 May 2026), or via a lawfully configured manual/Pre-Acknowledgement-Number certificate process agreed with the Trust\'s CA.</span></div></div>';
+}
+route('/donor/preferences', function(){
+  if(!STATE.donorAuthed) return notFound();
+  return '<div class="container" style="padding:36px 0"><div class="side-portal"><div>'+donorNav('#/donor/preferences')+'</div><div>' +
+    '<h1>Preferences &amp; Corrections <span class="demo-tag">Demo</span></h1>' +
+    '<div class="card" style="padding:18px;margin-bottom:16px"><h4>Communication preferences</h4>' +
+    '<label style="display:block;margin-bottom:6px"><input type="checkbox" checked style="width:auto"> Email impact updates</label>' +
+    '<label style="display:block;margin-bottom:6px"><input type="checkbox" style="width:auto"> WhatsApp receipts &amp; updates</label>' +
+    '<label style="display:block"><input type="checkbox" checked style="width:auto"> SMS payment confirmations</label></div>' +
+    '<div class="card" style="padding:18px;margin-bottom:16px"><h4>PAN / address correction request</h4>' +
+    '<form onsubmit="alert(\'Demo only — routed to Trust admin for manual verification.\');return false"><div class="field"><label>Corrected PAN</label><input placeholder="ABCDE1234F"></div><div class="field"><label>Corrected address</label><input placeholder="New address"></div><button class="btn btn-primary btn-sm" type="submit">Submit correction request</button></form></div>' +
+    '<div class="card" style="padding:18px"><h4>Failed payment retry</h4><p class="muted">If a recurring debit fails, a retry link would appear here automatically.</p><span class="pill pill-neutral">No failed payments in this demo account</span></div>' +
+  '</div></div></div>';
+});
+
+/* ============ VIEWS: MEMBERSHIP & DIGITAL ID ============ */
+route('/member/apply', function(){
+  return '<div class="container" style="padding:40px 0;max-width:560px"><h1>Membership Application <span class="demo-tag">Demo KYC</span></h1>' +
+  '<form data-submit="applyMembership" class="card" style="padding:22px">' +
+    '<div class="field"><label>Full name</label><input name="name" required value="Demo Member"></div>' +
+    '<div class="field"><label>Mobile</label><input name="phone" required placeholder="98xxxxxx10"></div>' +
+    '<div class="field"><label>Preferred branch</label><select name="branch">'+DB.branches.map(function(b){return '<option>'+esc(b)+'</option>';}).join('')+'</select></div>' +
+    '<div class="field"><label>Identity document (KYC) <span class="hint">demo upload — no file is actually stored</span></label><input type="file"></div>' +
+    '<div class="field"><label><input type="checkbox" required style="width:auto"> I agree to the Trust\'s membership terms</label></div>' +
+    '<button class="btn btn-primary" style="width:100%;justify-content:center" type="submit">Submit application</button>' +
+  '</form></div>';
+});
+route('/member/status', function(){
+  var m = DB.membership||{status:'none'};
+  return '<div class="container" style="padding:40px 0;max-width:560px;text-align:center"><h1>Application Received</h1>' +
+  '<p class="muted">Status: '+statusPill(m.status==='pending'?'pending':m.status)+'</p>' +
+  '<div class="card" style="padding:18px;text-align:left"><p><strong>Name:</strong> '+esc(m.name||'—')+'</p><p><strong>Branch:</strong> '+esc(m.branch||'—')+'</p><p><strong>Submitted:</strong> '+fmtDate(m.submittedOn||new Date().toISOString().slice(0,10))+'</p></div>' +
+  '<div class="watermark-band" style="margin-top:16px;text-align:left"><span>ℹ</span><span>In production, a branch office bearer reviews and approves membership. For this demo, click below to simulate approval.</span></div>' +
+  '<button class="btn btn-primary" style="margin-top:14px" data-action="approveMembership">Simulate branch approval</button></div>';
+});
+route('/member/card', function(){
+  var m = DB.membership||{};
+  if(!m.memberId) return notFound();
+  return '<div class="container" style="padding:40px 0;max-width:440px;text-align:center"><h1>Digital Member Card</h1>' +
+  '<div class="card" style="padding:0;overflow:hidden;text-align:left;border-radius:16px">' +
+    '<div style="background:linear-gradient(135deg,var(--maroon-900),var(--maroon-700));color:#fff;padding:18px"><div style="font-family:var(--serif);font-size:1.1rem">Ushankar SevaSetu</div><div style="font-size:.7rem;color:var(--gold-300)">Member Identity Card · Demo</div></div>' +
+    '<div style="padding:18px"><div style="width:64px;height:64px;border-radius:50%;background:var(--cream-200);margin-bottom:10px"></div>' +
+    '<strong style="font-size:1.05rem">'+esc(m.name)+'</strong><div class="muted" style="font-size:.82rem">Member ID: '+esc(m.memberId)+'</div><div class="muted" style="font-size:.82rem">Branch: '+esc(m.branch)+'</div>' +
+    '<div style="margin-top:10px" class="verify-code" style="font-size:.72rem">QR check-in code: '+esc(m.memberId)+'</div></div>' +
+  '</div>' +
+  '<button class="btn btn-primary no-print" style="margin-top:14px" data-action="print">Download / Print Card (PDF)</button></div>';
+});
+
+/* ============ VIEWS: VOLUNTEER ============ */
+route('/volunteer', function(){
+  return simplePage('Volunteer Home <span class="demo-tag">Demo</span>', '<p>Register once, then join shifts from any branch, check in with a QR code, and download your participation certificate.</p>' +
+  '<div style="display:flex;gap:10px"><a class="btn btn-primary" href="#/volunteer/register">Register</a><a class="btn btn-ghost" href="#/volunteer/shifts">Browse shifts</a></div>');
+});
+route('/volunteer/register', function(){
+  return '<div class="container" style="padding:40px 0;max-width:560px"><h1>Volunteer Registration</h1>' +
+  '<form data-submit="registerVolunteer" class="card" style="padding:22px">' +
+    '<div class="field"><label>Full name</label><input name="name" required value="Demo Volunteer"></div>' +
+    '<div class="field"><label>Mobile</label><input name="phone" required placeholder="98xxxxxx10"></div>' +
+    '<div class="field"><label>Skills / interests</label><input name="skills" placeholder="e.g. First aid, teaching, logistics"></div>' +
+    '<div class="field"><label>Home branch</label><select name="branch">'+DB.branches.map(function(b){return '<option>'+esc(b)+'</option>';}).join('')+'</select></div>' +
+    '<button class="btn btn-primary" style="width:100%;justify-content:center" type="submit">Register</button>' +
+  '</form></div>';
+});
+route('/volunteer/shifts', function(){
+  var vp = DB.volunteerProfile||{joined:[]};
+  var rows = DB.events.map(function(e){ var joined=(vp.joined||[]).indexOf(e.id)>-1;
+    return '<div class="card" style="padding:16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">' +
+    '<div><strong>'+esc(e.title)+'</strong><div class="muted" style="font-size:.82rem">'+fmtDate(e.date)+' · '+esc(e.branch)+'</div></div>' +
+    (joined? '<span class="pill pill-green">You\'re registered</span>' : '<button class="btn btn-primary btn-sm" data-action="joinShift" data-id="'+e.id+'">Join shift</button>') + '</div>'; }).join('');
+  return simplePage('Shifts &amp; Events', rows + '<div class="card" style="padding:16px;margin-top:16px"><h4>Event check-in (QR demo)</h4><p class="muted">On event day, volunteers scan a branch QR code to check in.</p>' +
+    '<button class="btn btn-primary btn-sm" data-action="checkIn">Simulate QR check-in</button>'+(vp.checkedInAt? ' <span class="pill pill-green">Checked in '+esc(vp.checkedInAt)+'</span>':'')+'</div>');
+});
+route('/volunteer/hours', function(){
+  var vp = DB.volunteerProfile||{hours:0};
+  return simplePage('Hours &amp; Certificates', '<div class="kpi-grid" style="margin-bottom:20px"><div class="card kpi"><div class="n">'+(vp.hours||0)+'</div><div class="l">Volunteer hours (demo)</div></div>' +
+    '<div class="card kpi"><div class="n">'+((vp.joined||[]).length)+'</div><div class="l">Events joined</div></div>' +
+    '<div class="card kpi"><div class="n">1</div><div class="l">Badges earned</div></div></div>' +
+    '<a class="btn btn-primary" href="#/certificates/volunteer/'+uid('cert')+'">Download Volunteer Participation Certificate</a>');
+});
+
+/* ============ VIEWS: CERTIFICATES (non-tax) ============ */
+route('/certificates/:type/:id', function(p){
+  var titles={volunteer:['Certificate of Volunteer Participation','Demo Volunteer'],event:['Certificate of Event Participation','Demo Participant'],
+    appreciation:['Certificate of Appreciation','Demo Supporter'],birthday:['Birthday Seva Certificate','Demo Donor'],
+    memorial:['Memorial Donation Certificate','In Loving Memory'],membership:['Certificate of Membership','Demo Member']};
+  var info = titles[p.type]||['Certificate of Appreciation','Demo'];
+  return '<div class="container" style="padding:40px 0"><div class="alert" style="max-width:760px;margin:0 auto 20px"><span>ⓘ</span><span>This is a <strong>non-tax</strong> certificate of recognition — it is not a donation receipt and not Form 10BE.</span></div>' +
+  '<div class="certificate"><div class="cmark">Ushankar Charitable &amp; Educational Trust</div><h2>'+info[0]+'</h2><div class="muted">This certificate is presented to</div>' +
+  '<div class="cname">'+esc(info[1])+'</div><p class="muted" style="max-width:44ch;margin:0 auto">in recognition of their valued contribution to the Trust\'s mission. (Demo Data — sample certificate)</p>' +
+  '<div style="display:flex;justify-content:space-between;margin-top:30px;font-size:.78rem" class="muted"><span>Date: '+fmtDate(new Date().toISOString().slice(0,10))+'</span><span>Certificate ID: '+esc(p.id)+'</span></div></div>' +
+  '<div style="text-align:center;margin-top:16px" class="no-print"><button class="btn btn-primary" data-action="print">Download / Print (PDF)</button></div></div>';
+});
+
+/* ============ VIEWS: BRANCH & EVENT MANAGEMENT ============ */
+function branchNav(active){
+  var items=[['#/branch/dashboard','Branch Dashboard'],['#/branch/event/new','New Event Proposal']];
+  return '<nav>'+items.map(function(i){return '<a class="'+(active===i[0]?'active':'')+'" href="'+i[0]+'">'+i[1]+'</a>';}).join('')+'</nav>';
+}
+route('/branch/dashboard', function(){
+  var mine = DB.events.filter(function(e){return e.branch===(STATE.branch||'Sagar');});
+  var branchSel = '<select onchange="STATE.branch=this.value;render()" style="width:auto;display:inline-block">'+DB.branches.map(function(b){var n=b.split(' ')[0];return '<option '+((STATE.branch||'Sagar')===n?'selected':'')+'>'+n+'</option>';}).join('')+'</select>';
+  return '<div class="container" style="padding:36px 0"><div class="side-portal"><div>'+branchNav('#/branch/dashboard')+'</div><div>' +
+  '<h1>Branch Dashboard <span class="demo-tag">Demo</span></h1>' +
+  '<p class="muted">Viewing branch: '+branchSel+'</p>' +
+  '<div class="kpi-grid" style="margin:18px 0"><div class="card kpi"><div class="n">'+mine.length+'</div><div class="l">Events this quarter</div></div>' +
+  '<div class="card kpi"><div class="n">'+mine.filter(function(e){return e.status==='pending';}).length+'</div><div class="l">Awaiting trustee approval</div></div>' +
+  '<div class="card kpi"><div class="n">3</div><div class="l">Office bearers (demo)</div></div>' +
+  '<div class="card kpi"><div class="n">2</div><div class="l">Beneficiary cases open</div></div></div>' +
+  '<h3>Proposals from this branch</h3>' +
+  mine.map(function(e){return '<div class="card" style="padding:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">' +
+    '<div><strong>'+esc(e.title)+'</strong><div class="muted" style="font-size:.8rem">'+fmtDate(e.date)+'</div></div>' +
+    '<div style="display:flex;gap:8px;align-items:center">'+statusPill(e.status)+'<a class="btn btn-ghost btn-sm" href="#/branch/event/'+e.id+'">Open</a></div></div>';}).join('') +
+  '<a class="btn btn-primary" style="margin-top:10px" href="#/branch/event/new">+ New event proposal</a>' +
+  '</div></div></div>';
+});
+route('/branch/event/new', function(){
+  return '<div class="container" style="padding:36px 0;max-width:640px"><h1>New Event Proposal</h1>' +
+  '<form data-submit="createProposal" class="card" style="padding:22px">' +
+    '<div class="field"><label>Event title</label><input name="title" required placeholder="e.g. Health Camp — Tilli Road"></div>' +
+    '<div class="grid grid-2"><div class="field"><label>Date</label><input name="date" type="date" required></div><div class="field"><label>Branch</label><select name="branch">'+DB.branches.map(function(b){return '<option>'+esc(b.split(' ')[0])+'</option>';}).join('')+'</select></div></div>' +
+    '<div class="field"><label>Category</label><select name="category"><option>Education</option><option>Healthcare</option><option>Nutrition</option><option>Livelihood</option><option>Elder Care</option></select></div>' +
+    '<div class="field"><label>Objective &amp; beneficiary category</label><textarea name="objective" rows="2" placeholder="What will this event achieve, and who does it serve?"></textarea></div>' +
+    '<div class="grid grid-2"><div class="field"><label>Proposed budget (₹)</label><input name="budget" type="number" required></div><div class="field"><label>Volunteers required</label><input name="volunteers" type="number"></div></div>' +
+    '<div class="field"><label>Inventory / material required</label><input name="beneficiary" placeholder="e.g. 40 school kits, first-aid supplies"></div>' +
+    '<button class="btn btn-primary" style="width:100%;justify-content:center" type="submit">Submit for trustee approval</button>' +
+  '</form></div>';
+});
+route('/branch/event/:id', function(p){
+  var e = DB.events.find(function(x){return x.id===p.id;}); if(!e) return notFound();
+  return '<div class="container" style="padding:36px 0;max-width:700px"><h1>'+esc(e.title)+' '+statusPill(e.status)+'</h1>' +
+  '<p class="muted">'+fmtDate(e.date)+' · '+esc(e.branch)+' · Budget '+inr(e.budget||0)+' · '+(e.volunteers||0)+' volunteers requested</p>' +
+  (e.status==='rejected' ? '<div class="alert alert-warn"><span>⚠</span><span>Rejected by trustee: '+esc(e.rejectReason||'')+'</span></div>' : '') +
+  '<div class="card" style="padding:18px;margin:16px 0"><h4>Objective</h4><p class="muted">'+esc(e.objective||'—')+'</p></div>' +
+  (e.status==='approved' ? eventEvidenceBlock(e) : '<p class="muted">Evidence upload &amp; expense entry unlock once the trustee approves this proposal.</p>') +
+  '</div>';
+});
+function eventEvidenceBlock(e){
+  var evBlock = e.evidence ? ('<div class="alert alert-ok"><span>✓</span><span>Evidence uploaded: "'+esc(e.evidence.caption)+'" · '+esc(e.evidence.geo)+' · '+esc(e.evidence.ts)+'</span></div>') :
+    ('<form data-submit="submitEvidence" data-event-id="'+e.id+'" class="card" style="padding:16px"><h4>Upload event evidence</h4>' +
+    '<div class="field"><label>Photo (demo upload)</label><input type="file"></div>' +
+    '<div class="field"><label>Caption</label><input name="caption" placeholder="e.g. Kit distribution to 40 children"></div>' +
+    '<p class="hint">Geo-tag &amp; timestamp are captured automatically on the volunteer\'s device in production; this demo fills in sample values.</p>' +
+    '<button class="btn btn-primary btn-sm" type="submit">Submit evidence</button></form>');
+  var expBlock = e.expense ? ('<div class="alert alert-ok"><span>✓</span><span>Expense submitted: '+inr(e.expense.spent)+' · '+esc(e.expense.bills)+' — status: '+(e.closure==='approved'?'Approved by trustee':'Awaiting trustee review')+'</span></div>') :
+    ('<form data-submit="submitExpense" data-event-id="'+e.id+'" class="card" style="padding:16px;margin-top:12px"><h4>Expense &amp; closure report</h4>' +
+    '<div class="field"><label>Amount spent (₹)</label><input name="spent" type="number" value="'+(e.budget||0)+'"></div>' +
+    '<div class="field"><label>Supporting bills (demo upload)</label><input type="file" multiple></div>' +
+    '<div class="field"><label>Completion notes</label><textarea name="notes" rows="2" placeholder="Outcome summary for trustee review"></textarea></div>' +
+    '<button class="btn btn-primary btn-sm" type="submit">Submit closure report</button></form>');
+  var closureReview = (e.closure==='submitted') ? ('<div class="card" style="padding:16px;margin-top:12px"><h4>Trustee closure review</h4>' +
+    '<p class="muted">Spent '+inr(e.expense.spent)+' of '+inr(e.budget||0)+' approved budget.</p>' +
+    '<label style="display:block;margin-bottom:10px"><input type="checkbox" name="publish" value="1" style="width:auto" checked> Approve for public impact-story publishing</label>' +
+    '<button class="btn btn-primary btn-sm" data-action="approveClosure" data-id="'+e.id+'" data-publish="1">Approve closure &amp; expenditure</button></div>') : '';
+  return evBlock + expBlock + closureReview;
+}
+
+/* ============ VIEWS: TRUSTEE COMMAND CENTRE ============ */
+function trusteeNav(active){
+  var items=[['#/trustee/dashboard','Command Centre'],['#/trustee/approvals','Approvals']];
+  return '<nav>'+items.map(function(i){return '<a class="'+(active===i[0]?'active':'')+'" href="'+i[0]+'">'+i[1]+'</a>';}).join('')+'</nav>';
+}
+route('/trustee/dashboard', function(){
+  var totalDon = DB.donations.reduce(function(s,d){return s+d.amount;},0);
+  var pendingApprovals = DB.events.filter(function(e){return e.status==='pending';}).length;
+  var pendingClosure = DB.events.filter(function(e){return e.closure==='submitted';}).length;
+  var branchRows = DB.branches.map(function(b){var n=b.split(' ')[0]; var ev=DB.events.filter(function(x){return x.branch===n;}); var pct=Math.min(100,20+ev.length*22);
+    return '<div class="bar-row"><span style="width:110px">'+esc(n)+'</span><div class="track"><div class="fill" style="width:'+pct+'%"></div></div><span class="muted">'+ev.length+' events</span></div>';}).join('');
+  return '<div class="container" style="padding:36px 0"><div class="side-portal"><div>'+trusteeNav('#/trustee/dashboard')+' <p class="muted" style="font-size:.76rem;margin-top:14px">Branch filter:</p><select onchange="STATE.branch=this.value;render()" style="width:100%"><option value="">All branches</option>'+DB.branches.map(function(b){return '<option>'+esc(b.split(' ')[0])+'</option>';}).join('')+'</select></div><div>' +
+  '<h1>Trustee Command Centre <span class="demo-tag">Demo Data</span></h1>' +
+  '<div class="kpi-grid">' +
+    '<div class="card kpi"><div class="n">'+inr(totalDon)+'</div><div class="l">Donations (month, demo)</div></div>' +
+    '<div class="card kpi"><div class="n">'+DB.campaigns.length+'</div><div class="l">Active campaigns</div></div>' +
+    '<div class="card kpi"><div class="n">'+pendingApprovals+'</div><div class="l">Pending approvals</div></div>' +
+    '<div class="card kpi"><div class="n">'+pendingClosure+'</div><div class="l">Unsubmitted / pending closure</div></div>' +
+  '</div>' +
+  '<div class="grid grid-2" style="margin-top:20px">' +
+    '<div class="card" style="padding:18px"><h4>Branch performance</h4>'+branchRows+'</div>' +
+    '<div class="card" style="padding:18px"><h4>Compliance &amp; alerts</h4>' +
+      '<div class="alert alert-warn" style="margin-bottom:10px"><span>⚠</span><span>Form 10BD filing due 31 May for FY2025-26 donations — 1 donation not yet included in a batch (demo).</span></div>' +
+      '<div class="alert alert-warn" style="margin-bottom:10px"><span>⚠</span><span>80G approval number not yet published/verified on public site (demo flag).</span></div>' +
+      '<div class="alert alert-ok"><span>✓</span><span>No fraud-risk exceptions in this demo dataset.</span></div></div>' +
+  '</div>' +
+  '<div class="grid grid-2" style="margin-top:20px">' +
+    '<div class="card" style="padding:18px"><h4>Donor retention &amp; renewals</h4><div class="bar-row"><span style="width:130px">Donor retention</span><div class="track"><div class="fill" style="width:64%"></div></div><span>64%</span></div><div class="bar-row"><span style="width:130px">Membership renewals</span><div class="track"><div class="fill" style="width:41%"></div></div><span>41%</span></div><div class="bar-row"><span style="width:130px">Volunteer engagement</span><div class="track"><div class="fill" style="width:57%"></div></div><span>57%</span></div></div>' +
+    '<div class="card" style="padding:18px"><h4>Beneficiary cases</h4><p class="muted">'+DB.beneficiaryCases.length+' open cases across branches — see <a href="#/beneficiary/review">case review</a> (fictional demo data, access-restricted in production).</p><button class="btn btn-ghost btn-sm" onclick="alert(\'Demo export — would generate CSV/PDF in production.\')">Export report (demo)</button></div>' +
+  '</div>' +
+  '<p class="muted" style="margin-top:16px;font-size:.78rem">Immutable audit log: every approval, rejection and closure action in this demo is timestamped in the browser\'s local storage — production would use a tamper-evident server-side ledger.</p>' +
+  '</div></div></div>';
+});
+route('/trustee/approvals', function(){
+  var pending = DB.events.filter(function(e){return e.status==='pending';});
+  var decided = DB.events.filter(function(e){return e.status!=='pending';});
+  return '<div class="container" style="padding:36px 0"><div class="side-portal"><div>'+trusteeNav('#/trustee/approvals')+'</div><div>' +
+  '<h1>Approvals</h1><h3>Pending ('+pending.length+')</h3>' +
+  (pending.length? pending.map(function(e){return '<div class="card" style="padding:16px;margin-bottom:10px"><strong>'+esc(e.title)+'</strong> <span class="muted">— '+esc(e.branch)+', '+fmtDate(e.date)+', budget '+inr(e.budget||0)+'</span>' +
+    '<div style="margin-top:10px;display:flex;gap:8px"><button class="btn btn-primary btn-sm" data-action="approveProposal" data-id="'+e.id+'">Approve</button><button class="btn btn-ghost btn-sm" data-action="rejectProposal" data-id="'+e.id+'">Reject</button><a class="btn btn-ghost btn-sm" href="#/branch/event/'+e.id+'">View detail</a></div></div>';}).join('') : '<p class="muted">Nothing pending.</p>') +
+  '<h3 style="margin-top:24px">Recently decided</h3>' +
+  decided.map(function(e){return '<div class="card" style="padding:14px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center"><span>'+esc(e.title)+'</span>'+statusPill(e.status)+'</div>';}).join('') +
+  (DB.events.filter(function(e){return e.closure==='submitted';}).length ? '<h3 style="margin-top:24px">Closure reports awaiting review</h3>' + DB.events.filter(function(e){return e.closure==='submitted';}).map(function(e){return '<div class="card" style="padding:14px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center"><span>'+esc(e.title)+'</span><a class="btn btn-ghost btn-sm" href="#/branch/event/'+e.id+'">Review closure</a></div>';}).join('') : '') +
+  '</div></div></div>';
+});
+
+/* ============ VIEWS: BENEFICIARY CASE MANAGEMENT ============ */
+route('/beneficiary/request', function(){
+  return '<div class="container" style="padding:40px 0;max-width:560px"><h1>Assistance Request <span class="demo-tag">Fully fictional demo data</span></h1>' +
+  '<div class="watermark-band" style="margin-bottom:16px"><span>ℹ</span><span>All names and details entered here are fictional placeholders only. Real beneficiary data would be access-restricted and never shown publicly.</span></div>' +
+  '<form data-submit="requestBeneficiary" class="card" style="padding:22px">' +
+    '<div class="field"><label>Name (demo/fictional)</label><input name="name" required placeholder="e.g. Fictional Applicant"></div>' +
+    '<div class="field"><label>Category</label><select name="category"><option>Medical assistance</option><option>Educational support</option><option>Livelihood support</option><option>Nutrition support</option></select></div>' +
+    '<div class="field"><label>Branch</label><select name="branch">'+DB.branches.map(function(b){return '<option>'+esc(b.split(' ')[0])+'</option>';}).join('')+'</select></div>' +
+    '<div class="field"><label>Referred by</label><input placeholder="Self / branch volunteer / partner NGO"></div>' +
+    '<div class="field"><label><input type="checkbox" name="consent" required style="width:auto"> I consent to the Trust verifying my identity and eligibility for this request</label></div>' +
+    '<button class="btn btn-primary" style="width:100%;justify-content:center" type="submit">Submit request</button>' +
+  '</form></div>';
+});
+route('/beneficiary/review', function(){
+  var rows = DB.beneficiaryCases.map(function(c){return '<div class="card" style="padding:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">' +
+    '<div><strong>'+esc(c.id)+' — '+esc(c.category)+'</strong><div class="muted" style="font-size:.8rem">'+esc(c.branch)+' · '+esc(c.name)+' · consent: '+(c.consent?'given':'pending')+'</div></div>' +
+    '<div style="display:flex;gap:8px;align-items:center">'+statusPill(c.stage==='Closed'?'closed':'verification')+'<span class="pill pill-neutral">'+esc(c.stage)+'</span>' +
+    (c.stage!=='Closed'? '<button class="btn btn-primary btn-sm" data-action="advanceCase" data-id="'+c.id+'">Advance stage</button>' : '') + '</div></div>';}).join('');
+  return simplePage('Beneficiary Case Review <span class="demo-tag">Fictional demo data — access-restricted in production</span>',
+    '<p class="muted">Multi-level workflow: Verification → Recommendation → Trustee approval → Support disbursed → Closure. Duplicate-checking and sensitive-document access restrictions would run server-side in production.</p>' + rows +
+    '<a class="btn btn-ghost btn-sm" href="#/beneficiary/request">+ New demo request</a>');
+});
+
+/* =======================================================================
+   PRODUCT 2 — MOBILE APP (all routes prefixed /app/…, rendered via appShell)
+   Reuses the same DB/ACTIONS engine as the website; the chrome (bottom nav,
+   cards, sheets, status bar) is deliberately different so it reads as a
+   separate native-style product, not the website resized.
+   ======================================================================= */
+function appListItem(icon,title,sub,href,right){
+  return '<a class="app-list-card" href="'+(href||'#')+'" style="text-decoration:none;color:inherit"><span class="ic">'+icon+'</span><span class="meta"><strong>'+title+'</strong><span>'+(sub||'')+'</span></span>'+(right||'<span class="muted">›</span>')+'</a>';
+}
+function appSectionTitle(t){ return '<h4 style="margin:18px 0 10px">'+t+'</h4>'; }
+
+/* ---------- Onboarding ---------- */
+route('/app/onboarding/splash', function(){
+  return '<div class="splash-screen no-print"><div class="splash-mark">उ</div><div style="font-family:var(--serif);font-size:1.5rem">Ushankar SevaSetu</div>' +
+  '<div style="color:var(--gold-300);font-size:.86rem">सेवा, सदस्यता और सहयोग का डिजिटल मंच</div>' +
+  '<span class="demo-tag" style="margin-top:10px">App Prototype — Demo Data</span>' +
+  '<a class="btn btn-gold" style="margin-top:26px" href="#/app/onboarding/language">Continue →</a></div>';
+});
+route('/app/onboarding/language', function(){
+  appHeader('Choose your language');
+  return '<div class="grid grid-2" style="gap:14px">' +
+    '<div class="role-select-card '+(STATE.lang==='en'?'on':'')+'" onclick="setLang(\'en\')" style="flex-direction:column;text-align:center;padding:26px 14px"><strong>English</strong><span class="muted" style="font-size:.8rem">Continue in English</span></div>' +
+    '<div class="role-select-card '+(STATE.lang==='hi'?'on':'')+'" onclick="setLang(\'hi\')" style="flex-direction:column;text-align:center;padding:26px 14px"><strong>हिंदी</strong><span class="muted" style="font-size:.8rem">हिंदी में जारी रखें</span></div>' +
+  '</div><a class="btn btn-primary" style="width:100%;justify-content:center;margin-top:20px" href="#/app/onboarding/intro">Continue →</a>';
+});
+route('/app/onboarding/intro', function(){
+  appHeader('Ushankar SevaSetu','', '#/app/onboarding/language');
+  var slides=[['🙏','One Trust, everywhere you are','Donate, volunteer and track impact without visiting an office.'],
+    ['🧾','Instant, honest receipts','Every donation gets an instant receipt — with an honest path to Form 10BE.'],
+    ['🤝','Built for every role','Donors, members, volunteers, branch teams and trustees each get their own home screen.']];
+  return '<div class="app-progress">'+slides.map(function(){return '<i class="on"></i>';}).join('')+'</div>' +
+  slides.map(function(s){return '<div class="app-card" style="text-align:center;margin-bottom:12px"><div style="font-size:2.2rem">'+s[0]+'</div><h4>'+s[1]+'</h4><p class="muted" style="font-size:.84rem">'+s[2]+'</p></div>';}).join('') +
+  '<a class="btn btn-primary" style="width:100%;justify-content:center;margin-top:8px" href="#/app/onboarding/phone">Get started →</a>';
+});
+route('/app/onboarding/phone', function(){
+  appHeader('Log in','OTP-based, no password needed', '#/app/onboarding/intro');
+  return '<form data-submit="sendOtp" class="app-card"><div class="field"><label>Mobile number</label><input name="phone" required placeholder="98xxxxxx10"></div>' +
+  '<button class="btn btn-primary" style="width:100%;justify-content:center" type="submit">Send OTP</button></form>' +
+  '<p class="muted" style="text-align:center;font-size:.78rem;margin-top:14px">or <a href="#/app/onboarding/role">continue exploring as a guest</a></p>';
+});
+route('/app/onboarding/otp', function(){
+  appHeader('Enter OTP', 'Sent to '+esc(STATE.pendingPhone||'your phone'), '#/app/onboarding/phone');
+  return (STATE.flash?('<div class="alert alert-warn" style="margin-bottom:12px"><span>⚠</span><span>'+esc(STATE.flash)+'</span></div>'):'') +
+  '<div class="watermark-band" style="margin-bottom:14px"><span>ℹ</span><span>Demo OTP: <strong>123456</strong></span></div>' +
+  '<form onsubmit="event.preventDefault();if(event.target.otp.value.length===6){STATE.donorAuthed=true;go(\'#/app/onboarding/role\')}else{STATE.flash=\'Enter 6 digits\';render()}" class="app-card">' +
+  '<div class="field"><label>6-digit code</label><input name="otp" maxlength="6" required placeholder="123456"></div>' +
+  '<button class="btn btn-primary" style="width:100%;justify-content:center" type="submit">Verify &amp; continue</button></form>';
+});
+ACTIONS.sendOtp = function(data){ STATE.pendingPhone = data.phone; go('#/app/onboarding/otp'); };
+route('/app/onboarding/role', function(){
+  appHeader('Who\'s using SevaSetu today?','Pick a role to see its home screen');
+  var roles=[['donor','💳','Donor','Give, track receipts, see impact'],['member','🪪','Member','Digital card, renewals, certificates'],
+    ['volunteer','🙋','Volunteer','Find shifts, check in, earn hours'],['branch','🏢','Branch Manager','Propose & report on events'],['trustee','✔️','Trustee','Approvals, dashboard, compliance']];
+  return roles.map(function(r){return appListItem(r[1],r[2],r[3],'#','<button class="btn btn-primary btn-sm" data-action="pickAppRole" data-role="'+r[0]+'">Open</button>');}).join('');
+});
+ACTIONS.pickAppRole = function(d){
+  STATE.role = d.role; STATE.donorAuthed = true;
+  var homes={donor:'#/app/donor/home',member:'#/app/donor/home',volunteer:'#/app/volunteer/home',branch:'#/app/branch/home',trustee:'#/app/trustee/home'};
+  go(homes[d.role]||'#/app/donor/home');
+};
+
+/* ---------- Mobile mockup preview links from website "phone-grid" ---------- */
+route('/app/preview/:key', function(p){
+  var map={'donor-home':'#/app/donor/home','donate-success':'#/app/donor/donate/success/d1001','member-card':'#/app/member/card','volunteer-event':'#/app/volunteer/opportunities','branch-evidence':'#/app/branch/events','trustee-approvals':'#/app/trustee/approvals'};
+  setTimeout(function(){ go(map[p.key]||'#/app/donor/home'); }, 0);
+  return '<div style="padding:40px;text-align:center">Opening preview…</div>';
+});
+
+/* ---------- Donor app ---------- */
+function appDonorTabs(active){
+  return '<div class="app-chip-row" style="margin-bottom:14px">' +
+    ['home;Home;/app/donor/home','campaigns;Campaigns;/app/donor/campaigns','history;History;/app/donor/history','profile;Profile;/app/donor/profile']
+    .map(function(x){var p=x.split(';');return '<a class="app-chip '+(active===p[0]?'active':'')+'" href="#'+p[2]+'" style="text-decoration:none">'+p[1]+'</a>';}).join('') + '</div>';
+}
+route('/app/donor/home', function(){
+  appHeader('नमस्ते 🙏','Welcome back, Demo Donor');
+  var total = DB.donations.reduce(function(s,d){return s+d.amount;},0);
+  return appDonorTabs('home') +
+  '<div class="app-hero-card"><div style="font-size:.76rem;opacity:.8">Your total giving</div><div class="num">'+inr(total)+'</div><div style="font-size:.76rem;opacity:.8;margin-top:6px">'+DB.donations.length+' donations · '+DB.donations.filter(function(d){return d.form10bd;}).length+' 10BD filed</div></div>' +
+  appSectionTitle('Active campaigns') +
+  DB.campaigns.slice(0,3).map(function(c){return appListItem('🎗️',esc(STATE.lang==='hi'?c.title_hi:c.title_en),Math.round(c.raised/c.target*100)+'% funded','#/app/donor/campaign/'+c.id);}).join('') +
+  appSectionTitle('Quick actions') +
+  '<div class="grid grid-2" style="gap:10px"><a class="applink-btn" href="#/app/donor/donate">💳 Donate</a><a class="applink-btn" href="#/app/volunteer/opportunities">🙋 Volunteer</a></div>' +
+  '<a class="app-fab" href="#/app/donor/donate" title="Donate">+</a>';
+});
+route('/app/donor/campaigns', function(){
+  appHeader('Campaigns');
+  return appDonorTabs('campaigns') + DB.campaigns.map(function(c){var pct=Math.round(c.raised/c.target*100);
+    return appListItem('🎗️',esc(STATE.lang==='hi'?c.title_hi:c.title_en),pct+'% funded · '+esc(c.cat),'#/app/donor/campaign/'+c.id);}).join('');
+});
+route('/app/donor/campaign/:id', function(p){
+  var c=DB.campaigns.find(function(x){return x.id===p.id;}); if(!c) return notFound();
+  appHeader('Campaign', c.cat, '#/app/donor/campaigns');
+  var pct=Math.round(c.raised/c.target*100);
+  return '<div class="app-card">'+illus(CAT_ILLUS[c.cat]||'community','lg')+'<h3 style="margin-top:10px">'+esc(STATE.lang==='hi'?c.title_hi:c.title_en)+'</h3><p class="muted" style="font-size:.85rem">'+esc(STATE.lang==='hi'?c.desc_hi:c.desc_en)+'</p>' +
+  '<div class="bar-row"><div class="track"><div class="fill" style="width:'+pct+'%"></div></div><strong>'+pct+'%</strong></div><p class="muted" style="font-size:.8rem">'+inr(c.raised)+' raised of '+inr(c.target)+'</p></div>' +
+  '<a class="btn btn-primary" style="width:100%;justify-content:center;margin-top:14px" href="#/app/donor/donate" data-action="chooseAmount" data-campaign="'+esc(STATE.lang==='hi'?c.title_hi:c.title_en)+'" data-amount="1000">Donate to this campaign</a>';
+});
+route('/app/donor/donate', function(){
+  appHeader('Donate','Step 1 of 3', '#/app/donor/home');
+  var amts=[500,1100,2100,5000];
+  return '<div class="app-progress"><i class="on"></i><i></i><i></i></div>' +
+  '<form data-submit="chooseAmount" class="app-card">' +
+    '<div class="field"><label>Purpose</label><select name="campaign"><option>General / Corpus Fund</option>'+DB.campaigns.map(function(c){return '<option>'+esc(c.title_en)+'</option>';}).join('')+'</select></div>' +
+    '<div class="field"><label>Amount (₹)</label><div class="app-chip-row">'+amts.map(function(a){return '<button type="button" class="app-chip" onclick="this.form.amount.value=\''+a+'\'">'+inr(a)+'</button>';}).join('')+'</div><input name="amount" required type="number" min="10" placeholder="Enter amount" style="margin-top:10px"></div>' +
+    '<label style="display:block;font-size:.82rem;margin-bottom:8px"><input type="checkbox" name="anon" style="width:auto"> Show as Anonymous</label>' +
+    '<button class="btn btn-primary" style="width:100%;justify-content:center" type="submit">Continue</button>' +
+  '</form>';
+});
+ACTIONS.chooseAmountApp = ACTIONS.chooseAmount; // alias for clarity in app context
+route('/app/donor/donate/info', function(){
+  if(!STATE.cart) return notFound();
+  appHeader('Your details','Step 2 of 3', '#/app/donor/donate');
+  return '<div class="app-progress"><i class="on"></i><i class="on"></i><i></i></div>' +
+  '<form data-submit="submitDonorInfoApp" class="app-card">' +
+    '<div class="field"><label>Full name</label><input name="name" required value="Demo Donor"></div>' +
+    '<div class="field"><label>Mobile</label><input name="phone" required placeholder="98xxxxxx10"></div>' +
+    '<div class="field"><label>PAN (for 80G)</label><input name="pan" placeholder="ABCDE1234F (optional)"></div>' +
+    '<input type="hidden" name="campaign" value="'+esc(STATE.cart.campaign)+'"><input type="hidden" name="amount" value="'+STATE.cart.amount+'">' +
+    '<button class="btn btn-primary" style="width:100%;justify-content:center" type="submit">Continue to payment</button>' +
+  '</form>';
+});
+ACTIONS.submitDonorInfoApp = function(data){ STATE.cart = Object.assign(STATE.cart||{}, data); go('#/app/donor/donate/pay'); };
+route('/app/donor/donate/pay', function(){
+  if(!STATE.cart) return notFound();
+  appHeader('Payment','Step 3 of 3', '#/app/donor/donate/info');
+  return '<div class="app-progress"><i class="on"></i><i class="on"></i><i class="on"></i></div>' +
+  '<div class="app-card" style="text-align:center"><div class="muted" style="font-size:.8rem">Amount</div><div class="num" style="font-family:var(--serif);font-size:1.8rem">'+inr(STATE.cart.amount)+'</div>' +
+  '<div class="alert alert-ok" style="text-align:left;margin:14px 0"><span>ⓘ</span><span>Simulated UPI payment — no real gateway connected.</span></div>' +
+  '<button class="btn btn-primary" style="width:100%;justify-content:center" data-action="simulatePayApp" data-amount="'+STATE.cart.amount+'" data-campaign="'+esc(STATE.cart.campaign)+'">Pay '+inr(STATE.cart.amount)+' via UPI (Demo)</button></div>';
+});
+ACTIONS.simulatePayApp = function(d, el){
+  el.textContent='Processing…'; el.disabled=true;
+  setTimeout(function(){
+    var id=uid('d'); var txn='TXN-DEMO-'+Math.floor(10000+Math.random()*89999);
+    var receiptNo='UC/2526/'+String(1000+DB.donations.length).slice(-4);
+    var rec={id:id,txn:txn,date:new Date().toISOString().slice(0,10),amount:Number(d.amount||STATE.cart.amount),campaign:d.campaign||STATE.cart.campaign,mode:'UPI (Demo)',status:'received',form10bd:false,receiptNo:receiptNo,donorName:(STATE.cart&&STATE.cart.name)||'Demo Donor',donorPan:(STATE.cart&&STATE.cart.pan)||'',anon:!!(STATE.cart&&STATE.cart.anon)};
+    DB.donations.unshift(rec); saveDB();
+    go('#/app/donor/donate/success/'+id);
+  }, 700);
+};
+route('/app/donor/donate/success/:id', function(p){
+  var d=DB.donations.find(function(x){return x.id===p.id;}); if(!d) return notFound();
+  appHeader('Donation successful');
+  return '<div style="text-align:center"><div style="font-size:2.4rem">🙏</div><h3>Thank you!</h3><p class="muted">Your gift is already at work.</p></div>' +
+  '<div class="app-card"><div class="grid grid-2" style="gap:10px;font-size:.84rem">' +
+    '<div><div class="muted" style="font-size:.7rem;text-transform:uppercase">Amount</div><strong>'+inr(d.amount)+'</strong></div>' +
+    '<div><div class="muted" style="font-size:.7rem;text-transform:uppercase">Txn ID</div><strong style="font-size:.76rem">'+esc(d.txn)+'</strong></div>' +
+    '<div><div class="muted" style="font-size:.7rem;text-transform:uppercase">Receipt No.</div><strong>'+esc(d.receiptNo)+'</strong></div>' +
+    '<div><div class="muted" style="font-size:.7rem;text-transform:uppercase">10BE status</div>'+statusPill(d.form10bd?'filed':'eligible')+'</div>' +
+  '</div></div>' +
+  '<div style="display:flex;flex-direction:column;gap:10px;margin-top:14px">' +
+    '<a class="btn btn-primary" style="justify-content:center" href="#/app/donor/receipt/'+d.id+'">📄 Download Receipt</a>' +
+    '<button class="btn btn-ghost" data-action="sendWhatsApp">💬 Send on WhatsApp</button>' +
+    '<button class="btn btn-ghost" data-action="simulateEmail">✉️ Email confirmation'+(STATE.flashOk?' <span class="pill pill-green">sent (demo)</span>':'')+'</button>' +
+    '<a class="btn btn-ghost" href="#/app/donor/impact-updates">📈 View Impact Timeline</a>' +
+  '</div>' +
+  (STATE.flashOk? '<div class="alert alert-ok" style="margin-top:12px"><span>✓</span><span>'+esc(STATE.flashOk)+'</span></div>' : '');
+});
+route('/app/donor/receipt/:id', function(p){
+  var d=DB.donations.find(function(x){return x.id===p.id;}); if(!d) return notFound();
+  appHeader('Receipt', d.receiptNo, '#/app/donor/history');
+  return receiptCard(d) + '<button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:12px" data-action="print">Download / Print (PDF)</button>' +
+  '<a class="btn btn-ghost" style="width:100%;justify-content:center;margin-top:8px" href="#/app/verify/'+d.id+'">Open verification screen</a>';
+});
+route('/app/verify/:id', function(p){
+  var d=DB.donations.find(function(x){return x.id===p.id;});
+  appHeader('Verify receipt');
+  if(!d) return '<div class="alert alert-warn"><span>⚠</span><span>No matching receipt in this demo dataset.</span></div>';
+  return '<div style="text-align:center"><div class="pill pill-green" style="font-size:.86rem;padding:8px 16px">✓ Verified (demo)</div>' +
+  '<div class="app-card" style="margin-top:14px;text-align:left"><p><strong>Receipt:</strong> '+esc(d.receiptNo)+'</p><p><strong>Amount:</strong> '+inr(d.amount)+'</p><p><strong>Date:</strong> '+fmtDate(d.date)+'</p></div></div>';
+});
+route('/app/donor/history', function(){
+  appHeader('My Donations');
+  return appDonorTabs('history') + DB.donations.map(function(d){return appListItem('🧾',inr(d.amount)+' · '+esc(d.campaign),fmtDate(d.date),'#/app/donor/receipt/'+d.id, statusPill(d.form10bd?'filed':'eligible'));}).join('') +
+  '<a class="applink-btn" style="margin-top:6px" href="#/app/donor/10be">View Form 10BE status for all donations →</a>';
+});
+route('/app/donor/10be', function(){
+  appHeader('Form 10BD / 10BE status','', '#/app/donor/history');
+  return DB.donations.map(function(d){return '<div class="app-list-card"><span class="ic">📋</span><span class="meta"><strong>'+esc(d.receiptNo)+'</strong><span>'+inr(d.amount)+' · '+fmtDate(d.date)+'</span></span>'+statusPill(d.form10bd?'filed':'eligible')+'</div>';}).join('') +
+  '<div class="alert alert-ok" style="margin-top:8px"><span>ⓘ</span><span>Form 10BE can only be generated after the Trust files Form 10BD with the Income Tax Department — an ordinary receipt is not the same document.</span></div>';
+});
+route('/app/donor/impact-updates', function(){
+  appHeader('Impact updates','', '#/app/donor/home');
+  return FIELD_FEED.map(function(f){return appListItem(f.icon, esc(f.t[STATE.lang]||f.t.en), f.d+' · Demo Data');}).join('');
+});
+route('/app/donor/profile', function(){
+  appHeader('Profile');
+  return appDonorTabs('profile') +
+  '<div class="app-card" style="text-align:center"><div style="width:56px;height:56px;border-radius:50%;background:var(--cream-200);margin:0 auto 10px"></div><strong>Demo Donor</strong><div class="muted" style="font-size:.8rem">98xxxxxx10</div></div>' +
+  appSectionTitle('Communication preferences') +
+  '<label style="display:block;margin-bottom:8px;font-size:.84rem"><input type="checkbox" checked style="width:auto"> Email impact updates</label>' +
+  '<label style="display:block;margin-bottom:8px;font-size:.84rem"><input type="checkbox" style="width:auto"> WhatsApp receipts</label>' +
+  appSectionTitle('Account') +
+  appListItem('✏️','PAN / address correction','Request an update','#/donor/preferences') +
+  appListItem('⏸️','Cancel recurring mandate','Manage subscriptions','#','<button class="btn btn-ghost btn-sm" data-action="cancelMandate" data-id="d1001">Cancel</button>') +
+  appListItem('🌐','Switch to Website','Full desktop experience','#/');
+});
+
+/* ---------- Member app ---------- */
+route('/app/member/apply', function(){
+  appHeader('Membership Application');
+  return '<form data-submit="applyMembership" class="app-card"><div class="field"><label>Full name</label><input name="name" required value="Demo Member"></div>' +
+  '<div class="field"><label>Mobile</label><input name="phone" required placeholder="98xxxxxx10"></div>' +
+  '<div class="field"><label>Preferred branch</label><select name="branch">'+DB.branches.map(function(b){return '<option>'+esc(b)+'</option>';}).join('')+'</select></div>' +
+  '<button class="btn btn-primary" style="width:100%;justify-content:center" type="submit">Submit application</button></form>' +
+  '<a class="applink-btn" style="margin-top:10px" href="#/app/member/kyc">Upload KYC documents →</a>';
+});
+route('/app/member/kyc', function(){
+  appHeader('KYC Upload','Demo — no file is stored', '#/app/member/apply');
+  return '<div class="app-card"><div class="field"><label>ID proof (front)</label><input type="file"></div><div class="field"><label>ID proof (back)</label><input type="file"></div><div class="field"><label>Photo</label><input type="file"></div>' +
+  '<button class="btn btn-primary" style="width:100%;justify-content:center" onclick="alert(\'Demo only\')">Submit KYC</button></div>';
+});
+route('/app/member/status', function(){
+  var m=DB.membership||{status:'none'};
+  appHeader('Application Status');
+  return '<div class="app-card" style="text-align:center">'+statusPill(m.status==='pending'?'pending':m.status)+'<h4 style="margin-top:10px">'+esc(m.name||'—')+'</h4><p class="muted">Branch: '+esc(m.branch||'—')+'</p></div>' +
+  (m.status==='pending' ? '<button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:12px" data-action="approveMembership">Simulate branch approval</button>' : '<a class="applink-btn" style="margin-top:12px" href="#/app/member/card">View Digital Card →</a>');
+});
+route('/app/member/card', function(){
+  var m=DB.membership||{};
+  appHeader('Digital Member Card');
+  if(!m.memberId) return '<div class="alert alert-warn"><span>⚠</span><span>No approved membership yet — apply first.</span></div><a class="applink-btn" style="margin-top:10px" href="#/app/member/apply">Apply for membership →</a>';
+  return '<div class="app-card" style="padding:0;overflow:hidden;border-radius:20px">' +
+    '<div style="background:linear-gradient(135deg,var(--maroon-900),var(--maroon-700));color:#fff;padding:18px"><div style="font-family:var(--serif)">Ushankar SevaSetu</div><div style="font-size:.68rem;color:var(--gold-300)">Member Card · Demo</div></div>' +
+    '<div style="padding:16px"><strong>'+esc(m.name)+'</strong><div class="muted" style="font-size:.8rem">ID: '+esc(m.memberId)+' · '+esc(m.branch)+'</div></div></div>' +
+  '<button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:12px" data-action="print">Download Card (PDF)</button>' +
+  '<a class="applink-btn" style="margin-top:8px" href="#/app/member/renew">Renew membership →</a>' +
+  '<a class="applink-btn" style="margin-top:8px" href="#/certificates/membership/'+esc(m.memberId)+'">Download Membership Certificate →</a>';
+});
+route('/app/member/renew', function(){
+  appHeader('Renew Membership','', '#/app/member/card');
+  return '<div class="app-card"><p class="muted">Annual membership renewal — demo flow, no real payment.</p>' +
+  '<button class="btn btn-primary" style="width:100%;justify-content:center" onclick="alert(\'Demo only — renewal confirmed for another year.\')">Renew now (Demo ₹501)</button></div>';
+});
+route('/app/member/notifications', function(){
+  appHeader('Notifications');
+  return [['🎉','Welcome to Ushankar SevaSetu','Just now'],['📸','New photos from the Sagar health camp','2 days ago'],['🔔','Your membership renews in 30 days','5 days ago']]
+    .map(function(n){return appListItem(n[0],n[1],n[2]);}).join('');
+});
+
+/* ---------- Volunteer app ---------- */
+function appVolTabs(active){
+  return '<div class="app-chip-row" style="margin-bottom:14px">' +
+    ['home;Home;/app/volunteer/home','opportunities;Events;/app/volunteer/opportunities','hours;Hours;/app/volunteer/hours','profile;Profile;/app/donor/profile']
+    .map(function(x){var p=x.split(';');return '<a class="app-chip '+(active===p[0]?'active':'')+'" href="#'+p[2]+'" style="text-decoration:none">'+p[1]+'</a>';}).join('') + '</div>';
+}
+route('/app/volunteer/home', function(){
+  var vp=DB.volunteerProfile||{hours:0,joined:[]};
+  appHeader('नमस्ते, Volunteer 🙏');
+  return appVolTabs('home') +
+  '<div class="app-hero-card"><div style="font-size:.76rem;opacity:.8">Your volunteer hours</div><div class="num">'+(vp.hours||0)+'</div><div style="font-size:.76rem;opacity:.8;margin-top:6px">'+(vp.joined||[]).length+' events joined</div></div>' +
+  appSectionTitle('Upcoming near you') +
+  DB.events.filter(function(e){return e.status==='approved';}).map(function(e){return appListItem('🗓️',esc(e.title),fmtDate(e.date)+' · '+esc(e.branch),'#/app/volunteer/event/'+e.id);}).join('');
+});
+route('/app/volunteer/opportunities', function(){
+  appHeader('Opportunities');
+  return appVolTabs('opportunities') + DB.events.map(function(e){return appListItem('🗓️',esc(e.title),fmtDate(e.date)+' · '+esc(e.branch),'#/app/volunteer/event/'+e.id,statusPill(e.status));}).join('');
+});
+route('/app/volunteer/event/:id', function(p){
+  var e=DB.events.find(function(x){return x.id===p.id;}); if(!e) return notFound();
+  var vp=DB.volunteerProfile||{joined:[]}; var joined=(vp.joined||[]).indexOf(e.id)>-1;
+  appHeader('Event details','', '#/app/volunteer/opportunities');
+  return '<div class="app-card"><h3 style="margin-top:0">'+esc(e.title)+'</h3><p class="muted">'+fmtDate(e.date)+' · '+esc(e.branch)+' · '+esc(e.category)+'</p>' +
+  '<p class="muted" style="font-size:.84rem">'+(e.objective||'Objective to be confirmed by branch team.')+'</p>' +
+  '<div class="grid grid-2" style="font-size:.82rem"><div><strong>Volunteers needed</strong><div class="muted">'+(e.volunteers||0)+'</div></div><div><strong>Status</strong><div>'+statusPill(e.status)+'</div></div></div></div>' +
+  (joined ? '<a class="btn btn-primary" style="width:100%;justify-content:center;margin-top:12px" href="#/app/volunteer/checkin">✓ Registered — go to check-in</a>' :
+    '<button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:12px" data-action="joinShift" data-id="'+e.id+'">Join this event</button>');
+});
+route('/app/volunteer/checkin', function(){
+  var vp=DB.volunteerProfile||{hours:0};
+  appHeader('Event Check-in','', '#/app/volunteer/opportunities');
+  return '<div class="app-card" style="text-align:center"><div style="font-size:2.4rem">📷</div><p class="muted">Scan the branch QR code at the venue, or use OTP check-in.</p>' +
+  '<button class="btn btn-primary" style="width:100%;justify-content:center" data-action="checkIn">Simulate check-in</button></div>' +
+  (vp.checkedInAt ? '<div class="alert alert-ok" style="margin-top:10px"><span>✓</span><span>Checked in '+esc(vp.checkedInAt)+'</span></div>' : '');
+});
+route('/app/volunteer/hours', function(){
+  var vp=DB.volunteerProfile||{hours:0,joined:[]};
+  appHeader('Hours & Recognition');
+  return appVolTabs('hours') +
+  '<div class="grid grid-2" style="gap:10px"><div class="app-card" style="text-align:center"><div class="num" style="font-family:var(--serif);font-size:1.5rem">'+(vp.hours||0)+'</div><div class="muted" style="font-size:.72rem">Hours (demo)</div></div>' +
+  '<div class="app-card" style="text-align:center"><div class="num" style="font-family:var(--serif);font-size:1.5rem">'+((vp.joined||[]).length)+'</div><div class="muted" style="font-size:.72rem">Events joined</div></div></div>' +
+  '<a class="applink-btn" style="margin-top:12px" href="#/app/volunteer/certificate">Download Participation Certificate →</a>' +
+  '<a class="applink-btn" style="margin-top:8px" href="#/app/volunteer/badges">View Badges →</a>' +
+  '<a class="applink-btn" style="margin-top:8px" href="#/app/volunteer/branch-comms">Branch Communication →</a>';
+});
+route('/app/volunteer/certificate', function(){ appHeader('Certificate','', '#/app/volunteer/hours'); location.hash='#/certificates/volunteer/'+uid('cert'); return '<div style="padding:20px">Opening certificate…</div>'; });
+route('/app/volunteer/badges', function(){
+  appHeader('Badges & Recognition','', '#/app/volunteer/hours');
+  var badges=[['🥇','First Camp','Attended your first event'],['⏱️','10 Hours','Logged 10+ volunteer hours'],['🏅','Branch Star','Recognised by Sagar branch']];
+  return '<div class="grid grid-2" style="gap:10px">'+badges.map(function(b){return '<div class="app-card" style="text-align:center"><div style="font-size:1.8rem">'+b[0]+'</div><strong style="font-size:.82rem">'+b[1]+'</strong><div class="muted" style="font-size:.72rem">'+b[2]+'</div></div>';}).join('')+'</div>';
+});
+route('/app/volunteer/branch-comms', function(){
+  appHeader('Branch Communication','Sagar branch', '#/app/volunteer/hours');
+  return [['📢','Sunday health camp moved to Old RTO Road','1 day ago'],['📦','Please collect kit boxes by Friday','3 days ago']].map(function(n){return appListItem('💬',n[0],n[1]);}).join('');
+});
+
+/* ---------- Branch manager app ---------- */
+route('/app/branch/home', function(){
+  var branch = STATE.branch||'Sagar';
+  var mine = DB.events.filter(function(e){return e.branch===branch;});
+  appHeader('Branch: '+branch,'Manager view');
+  return '<div class="grid grid-2" style="gap:10px"><div class="app-card" style="text-align:center"><div class="num" style="font-family:var(--serif);font-size:1.4rem">'+mine.length+'</div><div class="muted" style="font-size:.7rem">Events</div></div>' +
+  '<div class="app-card" style="text-align:center"><div class="num" style="font-family:var(--serif);font-size:1.4rem">'+mine.filter(function(e){return e.status==='pending';}).length+'</div><div class="muted" style="font-size:.7rem">Pending approval</div></div></div>' +
+  appSectionTitle('Recent proposals') +
+  mine.map(function(e){return appListItem('🗓️',esc(e.title),fmtDate(e.date),'#/app/branch/event/'+e.id,statusPill(e.status));}).join('') +
+  '<a class="app-fab" href="#/app/branch/new" title="New proposal">'+appIcon('plus')+'</a>';
+});
+route('/app/branch/events', function(){
+  appHeader('All Events','', '#/app/branch/home');
+  return DB.events.map(function(e){return appListItem('🗓️',esc(e.title),esc(e.branch)+' · '+fmtDate(e.date),'#/app/branch/event/'+e.id,statusPill(e.status));}).join('');
+});
+route('/app/branch/new', function(){
+  STATE.branchDraft = STATE.branchDraft||{};
+  appHeader('New Proposal','Step 1 of 4 — Basics', '#/app/branch/home');
+  return '<div class="app-progress"><i class="on"></i><i></i><i></i><i></i></div>' +
+  '<form onsubmit="event.preventDefault();var f=event.target;STATE.branchDraft.title=f.title.value;STATE.branchDraft.date=f.date.value;STATE.branchDraft.branch=f.branch.value;STATE.branchDraft.category=f.category.value;go(\'#/app/branch/new/budget\')" class="app-card">' +
+    '<div class="field"><label>Event title</label><input name="title" required placeholder="e.g. Health Camp — Tilli Road"></div>' +
+    '<div class="field"><label>Date</label><input name="date" type="date" required></div>' +
+    '<div class="field"><label>Branch</label><select name="branch">'+DB.branches.map(function(b){return '<option>'+esc(b.split(' ')[0])+'</option>';}).join('')+'</select></div>' +
+    '<div class="field"><label>Category</label><select name="category"><option>Education</option><option>Healthcare</option><option>Nutrition</option><option>Livelihood</option></select></div>' +
+    '<button class="btn btn-primary" style="width:100%;justify-content:center" type="submit">Next: Budget →</button>' +
+  '</form>';
+});
+route('/app/branch/new/budget', function(){
+  appHeader('Budget','Step 2 of 4', '#/app/branch/new');
+  return '<div class="app-progress"><i class="on"></i><i class="on"></i><i></i><i></i></div>' +
+  '<form onsubmit="event.preventDefault();STATE.branchDraft.budget=event.target.budget.value;go(\'#/app/branch/new/volunteers\')" class="app-card">' +
+    '<div class="field"><label>Proposed budget (₹)</label><input name="budget" type="number" required></div>' +
+    '<button class="btn btn-primary" style="width:100%;justify-content:center" type="submit">Next: Volunteers →</button>' +
+  '</form>';
+});
+route('/app/branch/new/volunteers', function(){
+  appHeader('Volunteer Requirement','Step 3 of 4', '#/app/branch/new/budget');
+  return '<div class="app-progress"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>' +
+  '<form onsubmit="event.preventDefault();STATE.branchDraft.volunteers=event.target.volunteers.value;go(\'#/app/branch/new/beneficiary\')" class="app-card">' +
+    '<div class="field"><label>Volunteers required</label><input name="volunteers" type="number" required></div>' +
+    '<button class="btn btn-primary" style="width:100%;justify-content:center" type="submit">Next: Beneficiary plan →</button>' +
+  '</form>';
+});
+route('/app/branch/new/beneficiary', function(){
+  appHeader('Beneficiary Plan','Step 4 of 4', '#/app/branch/new/volunteers');
+  return '<div class="app-progress"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>' +
+  '<form data-submit="createProposalApp" class="app-card">' +
+    '<div class="field"><label>Objective &amp; beneficiary category</label><textarea name="objective" rows="3" placeholder="Who benefits, and how many?"></textarea></div>' +
+    '<div class="field"><label>Inventory / material required</label><input name="beneficiary" placeholder="e.g. 40 kits, first-aid supplies"></div>' +
+    '<button class="btn btn-primary" style="width:100%;justify-content:center" type="submit">Submit for trustee approval</button>' +
+  '</form>';
+});
+ACTIONS.createProposalApp = function(data){
+  var draft = STATE.branchDraft||{}; var id=uid('e');
+  DB.events.push({id:id,title:draft.title,date:draft.date,branch:draft.branch,status:'pending',budget:Number(draft.budget||0),volunteers:Number(draft.volunteers||0),category:draft.category,beneficiary:data.beneficiary,objective:data.objective});
+  saveDB(); STATE.branchDraft={}; go('#/app/branch/event/'+id);
+};
+route('/app/branch/event/:id', function(p){
+  var e=DB.events.find(function(x){return x.id===p.id;}); if(!e) return notFound();
+  appHeader(e.title, e.branch+' · '+fmtDate(e.date), '#/app/branch/events');
+  return '<div class="app-card">'+statusPill(e.status)+' <span class="muted" style="font-size:.82rem">Budget '+inr(e.budget||0)+' · '+(e.volunteers||0)+' volunteers</span><p class="muted" style="font-size:.84rem;margin-top:8px">'+esc(e.objective||'—')+'</p></div>' +
+  (e.status==='approved' ? ('<a class="applink-btn" style="margin-top:10px" href="#/app/branch/event/'+e.id+'/evidence">📸 Upload event evidence</a>' +
+    '<a class="applink-btn" style="margin-top:8px" href="#/app/branch/event/'+e.id+'/expense">💰 Enter expenses &amp; bills</a>') :
+    '<p class="muted" style="margin-top:10px;font-size:.82rem">Evidence &amp; expense entry unlock once approved.</p>');
+});
+route('/app/branch/event/:id/evidence', function(p){
+  var e=DB.events.find(function(x){return x.id===p.id;}); if(!e) return notFound();
+  appHeader('Event Evidence','Geo-tagged & timestamped', '#/app/branch/event/'+e.id);
+  if(e.evidence) return '<div class="alert alert-ok"><span>✓</span><span>"'+esc(e.evidence.caption)+'" · '+esc(e.evidence.geo)+' · '+esc(e.evidence.ts)+'</span></div>';
+  return '<form data-submit="submitEvidence" data-event-id="'+e.id+'" class="app-card"><div class="field"><label>Photo (demo)</label><input type="file"></div>' +
+  '<div class="field"><label>Caption</label><input name="caption" placeholder="e.g. Kit distribution to 40 children"></div>' +
+  '<p class="hint">Device GPS + timestamp captured automatically in production.</p>' +
+  '<button class="btn btn-primary" style="width:100%;justify-content:center" type="submit">Submit evidence</button></form>';
+});
+route('/app/branch/event/:id/expense', function(p){
+  var e=DB.events.find(function(x){return x.id===p.id;}); if(!e) return notFound();
+  appHeader('Expenses & Bills','', '#/app/branch/event/'+e.id);
+  if(e.expense) return '<div class="alert alert-ok"><span>✓</span><span>Spent '+inr(e.expense.spent)+' · '+esc(e.expense.bills)+'</span></div>' + (e.closure!=='approved' ? '<a class="applink-btn" style="margin-top:10px" href="#/app/branch/event/'+e.id+'/closure">Submit closure report →</a>' : '<span class="pill pill-green" style="margin-top:10px;display:inline-block">Closure approved</span>');
+  return '<form data-submit="submitExpense" data-event-id="'+e.id+'" class="app-card"><div class="field"><label>Amount spent (₹)</label><input name="spent" type="number" value="'+(e.budget||0)+'"></div>' +
+  '<div class="field"><label>Upload bills (demo)</label><input type="file" multiple></div>' +
+  '<div class="field"><label>Notes</label><textarea name="notes" rows="2"></textarea></div>' +
+  '<button class="btn btn-primary" style="width:100%;justify-content:center" type="submit">Save expenses</button></form>';
+});
+route('/app/branch/event/:id/closure', function(p){
+  var e=DB.events.find(function(x){return x.id===p.id;}); if(!e) return notFound();
+  appHeader('Closure Report','', '#/app/branch/event/'+e.id+'/expense');
+  if(e.closure==='approved') return '<div class="alert alert-ok"><span>✓</span><span>Closure approved by trustee.</span></div>';
+  if(e.closure==='submitted') return '<div class="alert alert-warn"><span>⏳</span><span>Submitted — awaiting trustee review.</span></div>';
+  return '<div class="app-card"><p class="muted">Expense entry must be completed before submitting closure.</p></div>';
+});
+
+/* ---------- Trustee app ---------- */
+function appTrusteeTabs(active){
+  return '<div class="app-chip-row" style="margin-bottom:14px">' +
+    ['home;Home;/app/trustee/home','approvals;Approvals;/app/trustee/approvals','reports;Reports;/app/trustee/reports','profile;Profile;/app/donor/profile']
+    .map(function(x){var p=x.split(';');return '<a class="app-chip '+(active===p[0]?'active':'')+'" href="#'+p[2]+'" style="text-decoration:none">'+p[1]+'</a>';}).join('') + '</div>';
+}
+route('/app/trustee/home', function(){
+  var totalDon=DB.donations.reduce(function(s,d){return s+d.amount;},0);
+  appHeader('Trustee Command Centre');
+  return appTrusteeTabs('home') +
+  '<div class="app-hero-card"><div style="font-size:.76rem;opacity:.8">Donations (demo)</div><div class="num">'+inr(totalDon)+'</div></div>' +
+  '<div class="grid grid-2" style="gap:10px;margin-top:10px">' +
+    '<div class="app-card" style="text-align:center"><div class="num" style="font-family:var(--serif);font-size:1.3rem">'+DB.events.filter(function(e){return e.status==='pending';}).length+'</div><div class="muted" style="font-size:.7rem">Pending approvals</div></div>' +
+    '<div class="app-card" style="text-align:center"><div class="num" style="font-family:var(--serif);font-size:1.3rem">'+DB.beneficiaryCases.length+'</div><div class="muted" style="font-size:.7rem">Beneficiary cases</div></div>' +
+  '</div>' +
+  appSectionTitle('Shortcuts') +
+  appListItem('✔️','Pending Approvals','Review event proposals','#/app/trustee/approvals') +
+  appListItem('💰','Donations & Utilisation','','#/app/trustee/donations') +
+  appListItem('🏢','Branch Performance','','#/app/trustee/branches') +
+  appListItem('⚠️','Compliance Alerts','','#/app/trustee/compliance') +
+  appListItem('🧑‍🤝‍🧑','Beneficiary Case Review','','#/app/trustee/beneficiaries');
+});
+route('/app/trustee/approvals', function(){
+  var pending=DB.events.filter(function(e){return e.status==='pending';});
+  appHeader('Approvals');
+  return appTrusteeTabs('approvals') + (pending.length? pending.map(function(e){return appListItem('🗓️',esc(e.title),esc(e.branch)+' · '+inr(e.budget||0),'#/app/trustee/approvals/'+e.id);}).join('') : '<p class="muted">Nothing pending.</p>');
+});
+route('/app/trustee/approvals/:id', function(p){
+  var e=DB.events.find(function(x){return x.id===p.id;}); if(!e) return notFound();
+  appHeader('Review Proposal','', '#/app/trustee/approvals');
+  return '<div class="app-card"><h4 style="margin-top:0">'+esc(e.title)+'</h4><p class="muted">'+esc(e.branch)+' · '+fmtDate(e.date)+' · Budget '+inr(e.budget||0)+' · '+(e.volunteers||0)+' volunteers</p><p class="muted" style="font-size:.84rem">'+esc(e.objective||'—')+'</p></div>' +
+  '<form onsubmit="event.preventDefault();var r=event.target.remarks.value;ACTIONS.approveProposal({id:\''+e.id+'\'});alert(\'Approved with remarks: \'+(r||\'(none)\'))" style="margin-top:10px">' +
+  '<div class="field"><label>Remarks (optional)</label><textarea name="remarks" rows="2" placeholder="Add a note for the branch team"></textarea></div>' +
+  '<div style="display:flex;gap:10px"><button class="btn btn-primary" style="flex:1;justify-content:center" type="submit">✓ Approve</button>' +
+  '<button class="btn btn-ghost" style="flex:1;justify-content:center" type="button" data-action="rejectProposal" data-id="'+e.id+'">✕ Reject</button></div></form>';
+});
+route('/app/trustee/donations', function(){
+  appHeader('Donations & Utilisation','', '#/app/trustee/home');
+  return DB.campaigns.map(function(c){var pct=Math.round(c.raised/c.target*100);return '<div class="app-list-card"><span class="ic">🎗️</span><span class="meta"><strong>'+esc(c.title_en)+'</strong><span>'+inr(c.raised)+' of '+inr(c.target)+'</span></span><strong>'+pct+'%</strong></div>';}).join('');
+});
+route('/app/trustee/branches', function(){
+  appHeader('Branch Performance','', '#/app/trustee/home');
+  return DB.branches.map(function(b){var n=b.split(' ')[0]; var ev=DB.events.filter(function(e){return e.branch===n;});
+    return '<div class="app-list-card"><span class="ic">🏢</span><span class="meta"><strong>'+esc(n)+'</strong><span>'+ev.length+' events</span></span></div>';}).join('');
+});
+route('/app/trustee/compliance', function(){
+  appHeader('Compliance Alerts','', '#/app/trustee/home');
+  return '<div class="alert alert-warn" style="margin-bottom:10px"><span>⚠</span><span>Form 10BD filing due 31 May for FY2025-26 — 1 donation not yet batched (demo).</span></div>' +
+  '<div class="alert alert-warn" style="margin-bottom:10px"><span>⚠</span><span>80G approval number not yet verified against Trust documents (demo flag).</span></div>' +
+  '<div class="alert alert-ok"><span>✓</span><span>No fraud-risk exceptions in this demo dataset.</span></div>';
+});
+route('/app/trustee/beneficiaries', function(){
+  appHeader('Beneficiary Case Review','Fictional demo data', '#/app/trustee/home');
+  return DB.beneficiaryCases.map(function(c){return '<div class="app-list-card"><span class="ic">🧑‍🤝‍🧑</span><span class="meta"><strong>'+esc(c.id)+' — '+esc(c.category)+'</strong><span>'+esc(c.branch)+' · '+esc(c.stage)+'</span></span>'+(c.stage!=='Closed'?'<button class="btn btn-primary btn-sm" data-action="advanceCase" data-id="'+c.id+'">Advance</button>':'')+'</div>';}).join('');
+});
+route('/app/trustee/reports', function(){
+  appHeader('Impact Reports');
+  return appTrusteeTabs('reports') +
+  appSectionTitle('Quarterly impact') +
+  '<div class="grid grid-2" style="gap:10px">' +
+    '<div class="app-card" style="text-align:center"><div class="num" style="font-family:var(--serif);font-size:1.3rem">2,400+</div><div class="muted" style="font-size:.7rem">Children reached (demo)</div></div>' +
+    '<div class="app-card" style="text-align:center"><div class="num" style="font-family:var(--serif);font-size:1.3rem">118</div><div class="muted" style="font-size:.7rem">Health screenings (demo)</div></div>' +
+  '</div>' +
+  '<button class="btn btn-ghost" style="width:100%;justify-content:center;margin-top:12px" onclick="alert(\'Demo export — would generate a PDF/CSV report in production.\')">Export report (demo)</button>';
+});
+
+/* ============ PART C: PRESENTATION MODE ============ */
+route('/present', function(){
+  STATE.presenting = false;
+  return '<div class="container" style="padding:44px 0"><div class="section-head"><span class="eyebrow">Client presentation mode</span><h1>Walk through Ushankar SevaSetu</h1><p class="muted">Pick a journey below — each opens the right screen with a one-line business benefit shown at the top, so you can narrate live in front of the Trust.</p></div>' +
+  '<div class="grid grid-3">' + JOURNEYS.map(function(j,i){return '<div class="card journey-card"><span class="n">0'+(i+1)+'</span><h3 style="margin:0">'+j.label+'</h3><p class="muted" style="font-size:.85rem;flex:1">'+journeyBenefit(j)+'</p><button class="btn btn-primary btn-sm" data-action="jumpJourney" data-key="'+j.key+'">Start journey</button></div>';}).join('') + '</div></div>';
+});
+
+/* ============ PART F: EXTRA ROLE DASHBOARDS ============ */
+function roleDashShell(active,title,body){
+  return '<div class="container" style="padding:36px 0"><div class="side-portal"><div><nav>' +
+    ['accountant;Accountant;/dashboard/accountant','volunteer_coordinator;Volunteer Coordinator;/dashboard/volunteer-coordinator','content_manager;Content Manager;/dashboard/content-manager','super_admin;Super Admin;/dashboard/super-admin']
+    .map(function(x){var p=x.split(';');return '<a class="'+(active===p[0]?'active':'')+'" href="#'+p[2]+'">'+p[1]+'</a>';}).join('') + '</nav></div><div>' +
+  '<h1>'+title+' <span class="demo-tag">Demo Data</span></h1>' + body + '</div></div></div>';
+}
+route('/dashboard/accountant', function(){
+  var totalDon=DB.donations.reduce(function(s,d){return s+d.amount;},0);
+  var totalBudget=DB.events.reduce(function(s,e){return s+(e.budget||0);},0);
+  var totalSpent=DB.events.reduce(function(s,e){return s+(e.expense?e.expense.spent:0);},0);
+  return roleDashShell('accountant','Accountant Dashboard', '<div class="kpi-grid">' +
+    '<div class="card kpi"><div class="n">'+inr(totalDon)+'</div><div class="l">Funds received</div></div>' +
+    '<div class="card kpi"><div class="n">'+inr(totalSpent)+'</div><div class="l">Funds utilised</div></div>' +
+    '<div class="card kpi"><div class="n">'+inr(totalBudget-totalSpent)+'</div><div class="l">Budget remaining</div></div>' +
+    '<div class="card kpi"><div class="n">'+DB.events.filter(function(e){return e.expense && e.closure!=='approved';}).length+'</div><div class="l">Awaiting reimbursement sign-off</div></div>' +
+  '</div><div class="card" style="padding:18px;margin-top:18px"><h4>Bank reconciliation (demo)</h4><p class="muted">In production this reconciles the Trust\'s bank statement against recorded donations and branch expenses automatically.</p><span class="pill pill-green">No mismatches in this demo dataset</span></div>');
+});
+route('/dashboard/volunteer-coordinator', function(){
+  var vp=DB.volunteerProfile||{hours:0,joined:[]};
+  return roleDashShell('volunteer_coordinator','Volunteer Coordinator Dashboard', '<div class="kpi-grid">' +
+    '<div class="card kpi"><div class="n">'+(vp.hours||0)+'</div><div class="l">Hours logged (demo pool)</div></div>' +
+    '<div class="card kpi"><div class="n">'+DB.events.reduce(function(s,e){return s+(e.volunteers||0);},0)+'</div><div class="l">Volunteer slots requested</div></div>' +
+    '<div class="card kpi"><div class="n">62%</div><div class="l">Shift fill-rate (demo)</div></div>' +
+    '<div class="card kpi"><div class="n">3</div><div class="l">Badges awarded this month (demo)</div></div>' +
+  '</div><div class="card" style="padding:18px;margin-top:18px"><h4>Upcoming shifts needing volunteers</h4>'+DB.events.filter(function(e){return e.status==='approved';}).map(function(e){return '<div class="bar-row"><span style="width:200px">'+esc(e.title)+'</span><span class="muted">'+(e.volunteers||0)+' needed</span></div>';}).join('')+'</div>');
+});
+route('/dashboard/content-manager', function(){
+  var pendingStories = DB.events.filter(function(e){return e.closure==='approved' && !e.publicStory;});
+  return roleDashShell('content_manager','Content Manager Dashboard', '<div class="kpi-grid">' +
+    '<div class="card kpi"><div class="n">'+pendingStories.length+'</div><div class="l">Closure reports ready to publish</div></div>' +
+    '<div class="card kpi"><div class="n">'+TESTIMONIALS.length+'</div><div class="l">Supporter stories live (demo)</div></div>' +
+    '<div class="card kpi"><div class="n">2</div><div class="l">Pages awaiting Trust content</div></div>' +
+    '<div class="card kpi"><div class="n">2</div><div class="l">Languages (EN/HI)</div></div>' +
+  '</div><div class="card" style="padding:18px;margin-top:18px"><h4>Publishing queue</h4>' + (pendingStories.length? pendingStories.map(function(e){return '<div class="bar-row"><span style="width:220px">'+esc(e.title)+'</span><span class="pill pill-gold">Ready to publish</span></div>';}).join('') : '<p class="muted">Nothing awaiting publication — approved closure reports appear here for the content team to turn into public impact stories.</p>') + '</div>');
+});
+route('/dashboard/super-admin', function(){
+  return roleDashShell('super_admin','Super Admin', '<div class="kpi-grid">' +
+    '<div class="card kpi"><div class="n">9</div><div class="l">Roles configured</div></div>' +
+    '<div class="card kpi"><div class="n">'+DB.branches.length+'</div><div class="l">Branches</div></div>' +
+    '<div class="card kpi"><div class="n">2</div><div class="l">Languages live</div></div>' +
+    '<div class="card kpi"><div class="n">100%</div><div class="l">Audit log coverage (demo)</div></div>' +
+  '</div><div class="card" style="padding:18px;margin-top:18px"><h4>Role &amp; access management (demo)</h4>' +
+  Object.keys(ROLE_LABELS).map(function(r){return '<div class="bar-row"><span style="width:220px">'+ROLE_LABELS[r]+'</span><span class="pill pill-neutral">'+r+'</span></div>';}).join('') + '</div>' +
+  '<div class="card" style="padding:18px;margin-top:18px"><h4>System settings (demo)</h4><p class="muted">Hosting, backups, integrations and API keys would be managed here — nothing here is a real credential.</p></div>');
+});
+</script>
+</body>
+
+
+
